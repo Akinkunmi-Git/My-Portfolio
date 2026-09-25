@@ -1,0 +1,133 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.window {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--window-max-w), 100%);
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--window-radius);
+  background: var(--window-bg);
+  box-shadow: var(--window-shadow);
+  outline: none;
+  animation: window-open 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.titleBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--titlebar-h);
+  padding: 0 17px 0 var(--cs-gutter);
+  border-bottom: 1.5px solid var(--titlebar-border);
+}
+
+.lights {
+  display: flex;
+  gap: 3px;
+}
+
+.light {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.red {
+  background: var(--light-red);
+}
+
+.red:focus-visible {
+  outline: 2px solid #0a64d6;
+  outline-offset: 2px;
+}
+
+.yellow {
+  background: var(--light-yellow);
+}
+
+.green {
+  background: var(--light-green);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin-left: 9px;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--titlebar-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--titlebar-text);
+}
+
+.close:hover {
+  color: #7a7a7a;
+}
+
+.close:focus-visible {
+  outline: 2px solid #0a64d6;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 640px) {
+  .layer {
+    padding: 0;
+  }
+
+  .window {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .titleBar {
+    padding-left: 16px;
+    padding-right: 8px;
+  }
+
+  .light {
+    width: 14px;
+    height: 14px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    animation: none;
+  }
+}

@@ -1,0 +1,41 @@
+.desktop {
+  position: relative;
+  height: 100%;
+  min-height: 600px;
+  overflow: hidden;
+  /* Temporary wallpaper rebuilt from the Figma screenshot — replace with the original export. */
+  background: #0b4a53 url('/assets/desktop/wallpaper-temp.jpg') left center / cover no-repeat;
+}
+
+.icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Icons keep their design positions as a proportion of the viewport. */
+.slot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translateX(-50%);
+}
+
+/* Below this width the free arrangement starts to crowd, so icons fall into a grid. */
+@media (max-width: 899px) {
+  .icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 24px 8px;
+    padding: 32px 16px 160px;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  .slot {
+    position: static;
+    transform: none;
+    display: flex;
+    justify-content: center;
+  }
+}

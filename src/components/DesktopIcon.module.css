@@ -1,0 +1,52 @@
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  outline: none;
+}
+
+.thumb {
+  padding: 4px;
+  margin: -4px;
+  border-radius: 7px;
+  transition: background-color 120ms ease;
+}
+
+.thumb img {
+  width: 80px;
+  height: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.label {
+  margin-top: 10px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 17px;
+  line-height: 21px;
+  color: var(--desktop-label);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.icon:hover .thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.icon:focus-visible .thumb {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.icon:focus-visible .label {
+  background: #0a64d6;
+}
+
+@media (max-width: 899px) {
+  .label {
+    font-size: 15px;
+    line-height: 19px;
+  }
+}
