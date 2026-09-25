@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: calc(40 * var(--u));
   pointer-events: none;
 }
 
@@ -34,18 +34,18 @@
   display: flex;
   align-items: center;
   height: var(--titlebar-h);
-  padding: 0 17px 0 var(--cs-gutter);
+  padding: 0 calc(17 * var(--u)) 0 var(--cs-gutter);
   border-bottom: 1.5px solid var(--titlebar-border);
 }
 
 .lights {
   display: flex;
-  gap: 3px;
+  gap: calc(3 * var(--u));
 }
 
 .light {
-  width: 18px;
-  height: 18px;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
   border-radius: 50%;
 }
 
@@ -69,8 +69,8 @@
 .title {
   flex: 1;
   min-width: 0;
-  margin-left: 9px;
-  font-size: 19px;
+  margin-left: calc(9 * var(--u));
+  font-size: calc(19 * var(--u));
   line-height: 1;
   color: var(--titlebar-text);
   white-space: nowrap;
@@ -81,8 +81,8 @@
 .close {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
   border-radius: 6px;
   color: var(--titlebar-text);
 }
@@ -130,4 +130,9 @@
   .window {
     animation: none;
   }
+}
+
+.closeIcon {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
 }

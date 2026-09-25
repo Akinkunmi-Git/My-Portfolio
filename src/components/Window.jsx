@@ -32,7 +32,7 @@ export default function Window({ title, onClose, children }) {
           </div>
           <p id={titleId} className={styles.title}>{title}</p>
           <button type="button" className={styles.close} onClick={onClose} aria-label="Close window">
-            <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+            <svg viewBox="0 0 14 14" className={styles.closeIcon} aria-hidden="true">
               <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
             </svg>
           </button>

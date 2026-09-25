@@ -2,12 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--cs-gap);
-  padding: 57px var(--cs-gutter) var(--cs-gap);
+  padding: calc(57 * var(--u)) var(--cs-gutter) var(--cs-gap);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 68px);
+  font-size: calc(68 * var(--u));
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -18,41 +18,41 @@
 .meta {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 28px;
-  margin: 30px 0 9px;
+  gap: calc(28 * var(--u));
+  margin: calc(30 * var(--u)) 0 calc(9 * var(--u));
 }
 
 .metaCard {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(8 * var(--u));
   min-width: 0;
-  padding: 14px 14px 15px 13.5px;
+  padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(15 * var(--u)) calc(13.5 * var(--u));
   border-radius: var(--cs-meta-radius);
   background: var(--cs-card-bg);
 }
 
 .metaLabel {
-  font-size: 17px;
-  line-height: 20px;
+  font-size: calc(17 * var(--u));
+  line-height: calc(20 * var(--u));
   color: var(--cs-body);
 }
 
 .metaValue {
   margin: 0;
-  font-size: 22px;
-  line-height: 26px;
+  font-size: calc(22 * var(--u));
+  line-height: calc(26 * var(--u));
   color: var(--cs-heading);
   overflow-wrap: anywhere;
 }
 
 /* The design sets longer values smaller so they stay on one line. */
 .small {
-  font-size: 17px;
+  font-size: calc(17 * var(--u));
 }
 
 .xsmall {
-  font-size: 16px;
+  font-size: calc(16 * var(--u));
 }
 
 .metaValue a {
@@ -79,27 +79,28 @@
 }
 
 .heading {
-  margin: 0 0 14px;
-  font-size: 28px;
+  margin: 0 0 calc(14 * var(--u));
+  font-size: calc(28 * var(--u));
   font-weight: 500;
-  line-height: 34px;
+  line-height: calc(34 * var(--u));
   color: var(--cs-heading);
 }
 
 .body {
-  font-size: 18px;
-  line-height: 25.5px;
+  /* Scales with the design but never below a readable 14px. */
+  font-size: max(14px, calc(18 * var(--u)));
+  line-height: 1.42;
   color: var(--cs-body);
 }
 
 .images {
   display: flex;
   flex-direction: column;
-  gap: 21px;
-  margin-top: 40px;
+  gap: calc(21 * var(--u));
+  margin-top: calc(40 * var(--u));
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 899px) {
   .meta {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
@@ -112,6 +113,10 @@
     --cs-gap: 16px;
     --cs-card-pad: 20px;
     padding-top: 32px;
+  }
+
+  .title {
+    font-size: 36px;
   }
 
   .meta {

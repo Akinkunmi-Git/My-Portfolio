@@ -3,6 +3,12 @@
   Desktop frame: 1728 × 857. Case-study window: 1353 wide.
 */
 :root {
+  /*
+    Scale unit: 1 design pixel of the 1728 × 857 Figma frame, fitted to the viewport.
+    Every size is written as calc(N * var(--u)) so smaller screens show the same composition.
+  */
+  --u: clamp(0.6px, min(calc(100vw / 1728), calc(100vh / 857)), 1.25px);
+
   /* Type */
   --font-text: "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-display: "SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -16,11 +22,11 @@
   --dock-divider: rgba(255, 255, 255, 0.9);
 
   /* Window */
-  --window-max-w: 1353px;
+  --window-max-w: calc(1353 * var(--u));
   --window-bg: #f5f5f5;
-  --window-radius: 12px;
+  --window-radius: calc(12 * var(--u));
   --window-shadow: 0 24px 70px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.25);
-  --titlebar-h: 48px;
+  --titlebar-h: calc(48 * var(--u));
   --titlebar-border: #eae2e2;
   --titlebar-text: #b5b5b5;
   --light-red: #ff0000;
@@ -28,14 +34,21 @@
   --light-green: #00ff48;
 
   /* Case study */
-  --cs-gutter: 45px;
+  --cs-gutter: calc(45 * var(--u));
   --cs-card-bg: #ffffff;
-  --cs-card-radius: 16px;
-  --cs-card-pad: 27px;
-  --cs-gap: 24px;
+  --cs-card-radius: calc(16 * var(--u));
+  --cs-card-pad: calc(27 * var(--u));
+  --cs-gap: calc(24 * var(--u));
   --cs-heading: #000000;
   --cs-body: #505050;
-  --cs-meta-radius: 6px;
+  --cs-meta-radius: calc(6 * var(--u));
+}
+
+/* Tablets and phones use their own layouts at a fixed, comfortable size. */
+@media (max-width: 899px) {
+  :root {
+    --u: 0.8px;
+  }
 }
 
 *,
