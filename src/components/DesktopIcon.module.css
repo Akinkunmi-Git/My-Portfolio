@@ -35,6 +35,16 @@
   background: rgba(255, 255, 255, 0.16);
 }
 
+/* macOS Finder selection: dark rounded box behind the icon, blue pill behind the name. */
+.selected .thumb,
+.selected:hover .thumb {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.selected .label {
+  background: #0a64d6;
+}
+
 .icon:focus-visible .thumb {
   background: rgba(255, 255, 255, 0.16);
   box-shadow: 0 0 0 2px #fff;

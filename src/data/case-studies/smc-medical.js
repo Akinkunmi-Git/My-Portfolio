@@ -1,56 +1,60 @@
 /*
-  Copy is transcribed exactly from the Figma export.
-  NOTE: most of this text describes The RightWay Foundation, not SMC Medical Consult —
-  replace it once the correct SMC copy is available.
+  Copy is transcribed from the SMC mobile design (the corrected version).
+  Each image has a desktop crop and a `mobile` crop taken from the matching Figma frame.
 */
-const img = (name) => `/assets/projects/smc-medical/${name}.webp`
+const img = (name, width, height, mobileHeight, alt, mobileWidth = 328) => ({
+  src: `/assets/projects/smc-medical/${name}.webp`,
+  width,
+  height,
+  alt,
+  mobile: { src: `/assets/projects/smc-medical/${name}-mobile.webp`, width: mobileWidth, height: mobileHeight },
+})
 
 export const smcMedical = {
   meta: [
-    { label: 'Platform', value: 'NGO' },
-    { label: 'Year', value: '2026' },
+    { label: 'Platform', value: 'B2B / Healthcare' },
+    { label: 'Year', value: '2024' },
     { label: 'Tool', value: 'Figma and Wordpress', size: 'small' },
-    { label: 'Tool', value: 'therightwayfoundation.org/', href: 'https://therightwayfoundation.org/', size: 'xsmall' },
     { label: 'Duration', value: '4 Weeks' },
   ],
-  hero: { src: img('hero'), width: 1263, height: 772, alt: 'SMC Medical Consult homepage shown on a laptop' },
+  hero: img('hero', 1263, 772, 276, 'SMC Medical Consultants homepage shown on a laptop', 364),
   sections: [
     {
-      body: 'The RightWay Foundation is a Los Angeles-based nonprofit that supports transition-age foster youth (18–26) as they move toward stability and independence. For over 15 years, the organization has provided support in areas such as housing, mental health, financial literacy, and career development. Its website serves as the organization’s digital home, sharing its story, highlighting programs and events, and helping connect visitors with ways to donate, volunteer, mentor, or get involved.',
+      body: 'Selected Medical Consultants (SMC) is a healthcare revenue-cycle consulting firm that helps medical providers recover lost revenue and navigate the complexities of insurance reimbursement from eligibility to reimbursement. The company also operates specialized care divisions, including post-op recovery and adult residential care. Its website serves as the firm’s digital front door, making complex services easier to understand, showcasing its divisions and expertise, building trust with healthcare providers, and guiding visitors toward requesting its services.',
     },
     {
       heading: 'Problem:',
-      body: 'For a nonprofit like The RightWay Foundation, the website needs to communicate a serious mission while remaining warm, hopeful, and welcoming. It must also serve different audiences, from donors and mentors to young people seeking support. Visitors need to understand the organization’s impact, explore its programs and events, make donations, and access the shop without feeling overwhelmed. The challenge was to create a clear, trustworthy website that balances the emotional importance of the cause with the practical needs of the organization.',
-      images: [{ src: img('problem'), width: 1209, height: 781, alt: '“Our Commitment to Excellence” section shown on a laptop' }],
+      body: 'SMC’s services are complex, covering technical revenue-cycle work such as denials, appeals, coding, compliance, and recovery, alongside several specialized care divisions. The challenge was to organize all of this into a clear and credible experience for busy healthcare providers who need to understand the right service quickly. The website needed to communicate SMC’s expertise, build trust, and make it easy for visitors to find the services relevant to their needs and take the next step.',
+      images: [img('problem', 1209, 781, 217, '“Our Commitment to Excellence” section shown on a laptop')],
     },
     {
       heading: 'Solution:',
-      body: 'The site leads with story and proof, using a mission-driven hero and real testimonials from the youth to communicate the cause and its impact from the start. An impact section reinforces this with measurable outcomes, while clear pathways help each visitor find their next step—whether that means donating, joining a program, becoming a mentor, attending an event, or shopping to support the organization. Programs are presented as clear areas of support, while the blog and podcast keep supporters connected throughout the year. The result is a website that creates an emotional connection while making it easy for visitors to take action.',
-      images: [{ src: img('solution'), width: 1209, height: 756, alt: '“On Demand Services” pricing section shown on a laptop' }],
+      body: 'The site leads with a clear value proposition—“Guiding Healthcare Providers, From Eligibility to Reimbursement” and then breaks down the complexity behind it. The mission is explained in simple terms, while the different care divisions are presented as clear, scannable cards. An “On-Demand Services” section allows providers to choose specific services without committing to a long-term contract. A transparent consulting and engagement model sets expectations, while a simple “How It Works” flow makes the process easy to understand. Clear request forms and “Request Services” calls-to-action guide visitors toward taking the next step. The result is a professional and approachable experience that makes a complex healthcare service easier to understand and navigate.',
+      images: [img('solution', 1209, 756, 217, '“On Demand Services” pricing section shown on a laptop')],
     },
     {
       heading: 'My Role',
-      body: 'The RightWay Foundation website was taken from concept through to a live product. The full experience was designed in Figma, covering content structure, user journeys, and visual direction, then developed in WordPress to bring the design to life. Owning both the design and development ensured the final website stayed consistent with the original vision, with minimal loss between design and implementation.',
+      body: 'The SMC website was taken from concept to a live product, covering the full experience from content structure and service architecture to visual direction. The site was designed in Figma and developed in WordPress, with both design and development handled end to end. This ensured the final product stayed consistent with the original vision, with minimal loss between design and implementation.',
     },
     {
       heading: 'Design Approach',
-      body: 'The core of the approach was balancing emotion with action. I leaned on real photography of the youth, events, and community to keep the story human, paired with a warm gold-and-dark palette that feels hopeful and premium rather than somber. Impact stats give the mission credibility at a glance, and a recurring donate call-to-action keeps the primary action always within reach. With so many programs and events to house, a big part of the work was giving the content a clear structure — so a first-time visitor, a potential donor, and a foster youth looking for help can each find their path without friction.',
-      images: [{ src: img('design-approach'), width: 1209, height: 1057, alt: 'Collage of SMC Medical Consult page designs' }],
+      body: 'The core of the approach was balancing authority with clarity. A calm deep green and cream palette creates a professional and trustworthy feel, while real photography of care settings keeps the experience human. The main focus was structuring SMC’s wide range of services into clear sections, divisions, service lines, engagement models, and process steps so healthcare providers could quickly find what they needed without feeling overwhelmed. Consistent “Request Services” calls-to-action and simple request forms keep the next step clear and accessible throughout the site.',
+      images: [img('design-approach', 1209, 1057, 316, 'Collage of SMC Medical Consultants page designs')],
     },
     {
       heading: 'Demos',
-      body: 'The experience brings together the key parts of the RightWay Foundation website, from the mission-led homepage and hero video to the “What Have We Been Up To” events showcase, Operations pages, impact section, mentorship and program pages, merch shop, and blog. Each section is structured to help visitors understand the organization, explore its work, and find a clear way to get involved. The website was designed responsively for both desktop and mobile, with the screens presented in browser mockups to reflect the primary web experience.',
+      body: 'The SMC experience brings together the key parts of the website, from the mission-led homepage and “Eligibility to Reimbursement” hero to the Divisions section, On-Demand Services, Service Lines, Engagement Models, and “How It Works” process. Service and placement request forms provide clear paths for providers to take action. The website was designed responsively for desktop and mobile, with the screens presented in browser mockups to reflect the primary web experience while maintaining a consistent experience across mobile.',
       images: [
-        { src: img('demo-divisions'), width: 1209, height: 922, alt: '“Divisions of Selected Medical Consultants” section' },
-        { src: img('demo-engagement-models'), width: 1209, height: 745, alt: '“Engagement Models Built Around Your Needs” section' },
-        { src: img('demo-service-lines'), width: 1209, height: 745, alt: '“Our Service Lines” section' },
-        { src: img('demo-how-it-works'), width: 1209, height: 676, alt: '“How It Works” step list' },
-        { src: img('demo-forms'), width: 1209, height: 1194, alt: 'Service request forms for Post-Op Care and Adult Residential Care' },
+        img('demo-divisions', 1209, 922, 251, '“Divisions of Selected Medical Consultants” section'),
+        img('demo-engagement-models', 1209, 745, 190, '“Engagement Models Built Around Your Needs” section'),
+        img('demo-service-lines', 1209, 745, 200, '“Our Service Lines” section'),
+        img('demo-how-it-works', 1209, 676, 152, '“How It Works” step list'),
+        img('demo-forms', 1209, 1194, 302, 'Service request forms for Post-Op Care and Adult Residential Care'),
       ],
     },
     {
       heading: 'Reflection',
-      body: 'Designing and developing The RightWay Foundation site taught me how to balance emotional storytelling with practical function. The challenge was making a serious story feel hopeful while still guiding visitors toward clear actions like donating, joining a program, or getting involved. Designing and developing the site in WordPress also strengthened how I think about the full user journey, from the first interaction to the final action. One challenge was keeping the large amount of content organized without making the experience feel overwhelming.',
+      body: 'Designing and developing the SMC site taught me how to personally take complex, technical information and turn it into a clear, trustworthy experience. I had to make decisions about what information providers needed first, how services should be grouped, and how each section should guide them toward the next step without feeling overwhelmed. Carrying the work from Figma into a live WordPress build also strengthened my ability to think beyond the design file and consider how my decisions would translate into the final product. One thing I would refine next time is simplifying some of the content even further, especially in areas where multiple services and details compete for attention.',
     },
   ],
 }

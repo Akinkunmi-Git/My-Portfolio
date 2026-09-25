@@ -20,6 +20,8 @@ function idFromHash() {
 export default function App() {
   const [openId, setOpenId] = useState(idFromHash)
   const returnFocusTo = useRef(null)
+  // The icon a window was opened from, so it can zoom out of (and back into) it.
+  const origin = useRef({ id: null, el: null })
 
   useEffect(() => {
     const onHashChange = () => setOpenId(idFromHash())
@@ -27,8 +29,9 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
-  const openWindow = useCallback((id) => {
+  const openWindow = useCallback((id, originEl = null) => {
     returnFocusTo.current = document.activeElement
+    origin.current = { id, el: originEl }
     window.location.hash = `/${id}`
   }, [])
 
@@ -51,7 +54,12 @@ export default function App() {
     <>
       <Desktop inert={Boolean(current)} onOpen={openWindow} />
       {current && (
-        <Window key={openId} title={current.title} onClose={closeWindow}>
+        <Window
+          key={openId}
+          title={current.title}
+          origin={origin.current.id === openId ? origin.current.el : null}
+          onClose={closeWindow}
+        >
           {current.caseStudy ? (
             <CaseStudy title={current.title} {...current.caseStudy} />
           ) : (

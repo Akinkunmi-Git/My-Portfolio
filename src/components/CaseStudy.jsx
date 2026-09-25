@@ -39,16 +39,29 @@ export default function CaseStudy({ title, meta, hero, sections }) {
   )
 }
 
+// Phones get the crop from the mobile design; everything wider uses the desktop crop.
 function Media({ image, className, eager = false }) {
   return (
-    <img
-      className={className}
-      src={image.src}
-      width={image.width}
-      height={image.height}
-      alt={image.alt}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
+    <picture>
+      {image.mobile && (
+        <source
+          media={MOBILE_QUERY}
+          srcSet={image.mobile.src}
+          width={image.mobile.width}
+          height={image.mobile.height}
+        />
+      )}
+      <img
+        className={className}
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt={image.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </picture>
   )
 }
+
+const MOBILE_QUERY = '(max-width: 640px)'

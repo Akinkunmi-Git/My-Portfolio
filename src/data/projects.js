@@ -10,7 +10,7 @@ export const DESKTOP_FRAME = { width: 1728, height: 857 }
 export const projects = [
   { id: 'therightway-foundation', title: 'TheRightway Foundation', label: 'TheRightway\nFoundation', x: 1164.5, y: 114.5 },
   { id: 'nameless-shop', title: 'Nameless shop', label: 'Nameless shop', x: 622.5, y: 156.5 },
-  { id: 'smc-medical', title: 'SMC Medical Consult', label: 'SMC Medical', x: 954.5, y: 220.5, caseStudy: smcMedical },
+  { id: 'smc-medical', title: 'SMC Medical Consultants', label: 'SMC Medical', x: 954.5, y: 220.5, caseStudy: smcMedical },
   { id: 'belleza-world', title: 'Belleza World', label: 'Belleza World', x: 1255, y: 332 },
   { id: 'tappplay-landing-page', title: 'Tappplay Landing page', label: 'Tappplay\nLanding page', x: 582, y: 342.5 },
   { id: 'instapass', title: 'InstaPass', label: 'InstaPass', x: 845.5, y: 380.5 },

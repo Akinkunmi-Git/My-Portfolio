@@ -1,10 +1,21 @@
+import { useRef } from 'react'
 import styles from './DesktopIcon.module.css'
 
-export default function DesktopIcon({ project, onOpen }) {
+export default function DesktopIcon({ project, selected, onSelect, onOpen }) {
+  const thumb = useRef(null)
+
   return (
-    <button type="button" className={styles.icon} onClick={() => onOpen(project.id)}>
+    <button
+      type="button"
+      className={`${styles.icon} ${selected ? styles.selected : ''}`}
+      onPointerDown={() => onSelect(project.id)}
+      onClick={() => {
+        onSelect(project.id)
+        onOpen(project.id, thumb.current)
+      }}
+    >
       <span className={styles.thumb}>
-        <img src={project.thumbnail} alt="" width="80" height="56" draggable="false" />
+        <img ref={thumb} src={project.thumbnail} alt="" width="80" height="56" draggable="false" />
       </span>
       <span className={styles.label}>{project.label}</span>
     </button>

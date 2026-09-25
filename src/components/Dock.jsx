@@ -36,7 +36,12 @@ function DockItem({ item, onOpen }) {
   }
 
   return (
-    <button type="button" className={styles.item} onClick={() => onOpen(item.id)} aria-label={item.name}>
+    <button
+      type="button"
+      className={styles.item}
+      onClick={(event) => onOpen(item.id, event.currentTarget.querySelector('img'))}
+      aria-label={item.name}
+    >
       {content}
     </button>
   )

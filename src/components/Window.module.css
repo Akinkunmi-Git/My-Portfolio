@@ -101,6 +101,11 @@
   overscroll-behavior: contain;
 }
 
+.mobileHeader {
+  display: none;
+}
+
+/* Phone layout — the macOS title bar becomes the header from the mobile Figma frame. */
 @media (max-width: 640px) {
   .layer {
     padding: 0;
@@ -112,17 +117,49 @@
   }
 
   .titleBar {
-    padding-left: 16px;
-    padding-right: 8px;
+    display: none;
   }
 
-  .light {
-    width: 14px;
-    height: 14px;
+  .mobileHeader {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: calc(30px + env(safe-area-inset-top)) 15px 28px;
   }
 
-  .title {
-    font-size: 16px;
+  .back {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1c2340;
+  }
+
+  .back:focus-visible {
+    outline: 2px solid #0a64d6;
+    outline-offset: 2px;
+  }
+
+  .backIcon {
+    width: 9px;
+    height: 15px;
+    margin-left: -2px;
+  }
+
+  .mobileTitle {
+    flex: 1;
+    min-width: 0;
+    font-size: 17px;
+    line-height: 22px;
+    color: #000000;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -135,4 +172,10 @@
 .closeIcon {
   width: calc(14 * var(--u));
   height: calc(14 * var(--u));
+}
+
+/* Opened from an icon: the zoom in Window.jsx replaces the default fade-in. */
+.zooms {
+  transform-origin: 0 0;
+  animation: none;
 }
