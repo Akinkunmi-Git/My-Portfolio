@@ -1,0 +1,86 @@
+/*
+  Studio-backdrop grey: lighter in the upper centre, falling off to darker edges
+  and bottom corners (vignette), with coarse film grain on top.
+*/
+.wallpaper {
+  --mx: 0.5;
+  --my: 0.5;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 95% at 50% 30%, transparent 40%, rgba(30, 30, 30, 0.35) 100%),
+    radial-gradient(70% 60% at 50% 35%, #b2b2b2 0%, #a1a1a1 55%, #8e8e8e 100%);
+}
+
+/* Soft light and shade. Each moves a different distance with the mouse to create depth. */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.highlight {
+  width: 75vmax;
+  height: 60vmax;
+  right: -20vmax;
+  top: -25vmax;
+  background: radial-gradient(closest-side, rgba(205, 205, 205, 0.22), transparent);
+  transform: translate(calc((var(--mx) - 0.5) * 90px), calc((var(--my) - 0.5) * 70px));
+}
+
+.shade {
+  width: 70vmax;
+  height: 55vmax;
+  left: -25vmax;
+  bottom: -25vmax;
+  background: radial-gradient(closest-side, rgba(140, 140, 140, 0.45), transparent);
+  transform: translate(calc((var(--mx) - 0.5) * -70px), calc((var(--my) - 0.5) * -50px));
+}
+
+/* A faint diagonal sheen, like light across brushed metal. */
+.sheen {
+  width: 110vmax;
+  height: 22vmax;
+  left: -15vmax;
+  top: 30%;
+  background: radial-gradient(closest-side, rgba(210, 210, 210, 0.2), transparent);
+  transform: translate(calc((var(--mx) - 0.5) * 50px), calc((var(--my) - 0.5) * 35px)) rotate(-28deg);
+}
+
+/* Glow that follows the cursor while the mouse is over the page. */
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    40vmax circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),
+    rgba(255, 255, 255, 0.14),
+    transparent 65%
+  );
+  transition: opacity 600ms ease;
+}
+
+.wallpaper[data-active] .glow {
+  opacity: 1;
+}
+
+/* Film grain, generated as SVG noise so no image file is needed. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    transition: none;
+  }
+}

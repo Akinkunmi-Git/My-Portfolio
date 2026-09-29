@@ -1,14 +1,15 @@
 .dock {
   position: absolute;
+  z-index: 1;
   left: 50%;
   bottom: calc(61 * var(--u));
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: calc(17.5 * var(--u));
-  padding: calc(10.5 * var(--u)) calc(16 * var(--u));
+  gap: calc(18.5 * var(--u));
+  padding: calc(13 * var(--u));
   border: 1px solid var(--dock-border);
-  border-radius: calc(22 * var(--u));
+  border-radius: calc(19 * var(--u));
   background: var(--dock-bg);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   backdrop-filter: blur(24px) saturate(140%);
@@ -18,16 +19,16 @@
   position: relative;
   display: block;
   flex: none;
-  width: calc(66 * var(--u));
-  height: calc(66 * var(--u));
-  border-radius: calc(15 * var(--u));
+  width: calc(53 * var(--u));
+  height: calc(53 * var(--u));
+  border-radius: calc(12 * var(--u));
   outline: none;
 }
 
 .item img {
   width: 100%;
   height: 100%;
-  border-radius: calc(15 * var(--u));
+  border-radius: calc(12 * var(--u));
 }
 
 .item:focus-visible {
@@ -42,7 +43,7 @@
   flex: none;
   width: 1px;
   align-self: stretch;
-  margin: calc(9 * var(--u)) 0;
+  margin: calc(7 * var(--u)) 0;
   background: var(--dock-divider);
 }
 

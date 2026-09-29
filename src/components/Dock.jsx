@@ -18,7 +18,7 @@ export default function Dock({ onOpen }) {
 function DockItem({ item, onOpen }) {
   const content = (
     <>
-      <img src={item.icon} alt="" width="66" height="66" draggable="false" />
+      <img src={item.icon} alt="" width="53" height="53" draggable="false" />
       <span className={styles.tooltip}>{item.name}</span>
     </>
   )

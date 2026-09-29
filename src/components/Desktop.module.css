@@ -3,8 +3,10 @@
   height: 100%;
   min-height: 600px;
   overflow: hidden;
-  /* Temporary wallpaper rebuilt from the Figma screenshot — replace with the original export. */
-  background: #0b4a53 url('/assets/desktop/wallpaper-temp.jpg') left center / cover no-repeat;
+  /* Keeps the icon/dock layering inside the desktop, so windows always sit on top. */
+  isolation: isolate;
+  /* The gradient itself is drawn by <Wallpaper />; this colour shows while it loads. */
+  background: #a3a3a3;
 }
 
 .icons {
@@ -18,12 +20,15 @@
   position: absolute;
   left: var(--x);
   top: var(--y);
+  z-index: 1;
   transform: translateX(-50%);
 }
 
 /* Below this width the free arrangement starts to crowd, so icons fall into a grid. */
 @media (max-width: 899px) {
   .icons {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
     gap: 24px 8px;

@@ -1,6 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import styles from './Window.module.css'
 
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max)
+
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Transform that makes the window sit exactly over the icon it was opened from.
@@ -10,7 +12,10 @@ function iconTransform(windowEl, iconEl) {
   return `translate(${i.left - w.left}px, ${i.top - w.top}px) scale(${i.width / w.width}, ${i.height / w.height})`
 }
 
-export default function Window({ title, origin, onClose, children }) {
+// Each window opened while others are showing steps this far down and to the right.
+const CASCADE_STEP = 28
+
+export default function Window({ title, origin, cascade = 0, zIndex, active, onFocus, onClose, children }) {
   const ref = useRef(null)
   const closing = useRef(false)
   const titleId = useId()
@@ -54,18 +59,58 @@ export default function Window({ title, origin, onClose, children }) {
     if (event.key === 'Escape') close()
   }
 
+  // Drag by the title bar, like a macOS window. Uses the `translate` property so it
+  // doesn't fight the zoom animation, which runs on `transform`.
+  const start = (cascade % 8) * CASCADE_STEP
+  const offset = useRef({ x: start, y: start })
+  const drag = useRef(null)
+
+  const onDragStart = (event) => {
+    if (event.button !== 0 || event.target.closest('button')) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    drag.current = {
+      x: event.clientX,
+      y: event.clientY,
+      from: { ...offset.current },
+      rect: ref.current.getBoundingClientRect(),
+    }
+  }
+
+  const onDragMove = (event) => {
+    if (!drag.current) return
+    const { x, y, from, rect } = drag.current
+    // Keep the title bar reachable: at least 100px of the window stays on screen.
+    const left = clamp(rect.left + event.clientX - x, 100 - rect.width, window.innerWidth - 100)
+    const top = clamp(rect.top + event.clientY - y, 0, window.innerHeight - 40)
+    offset.current = { x: from.x + left - rect.left, y: from.y + top - rect.top }
+    ref.current.style.translate = `${offset.current.x}px ${offset.current.y}px`
+  }
+
+  const onDragEnd = () => {
+    drag.current = null
+  }
+
   return (
-    <div className={styles.layer}>
+    <div className={styles.layer} style={{ zIndex }} data-window-layer>
       <section
         ref={ref}
-        className={`${styles.window} ${zooms ? styles.zooms : ''}`}
+        className={`${styles.window} ${zooms ? styles.zooms : ''} ${active ? '' : styles.inactive}`}
+        style={{ translate: `${start}px ${start}px` }}
         role="dialog"
-        aria-modal="true"
+        aria-modal="false"
         aria-labelledby={titleId}
         tabIndex={-1}
         onKeyDown={onKeyDown}
+        onPointerDownCapture={onFocus}
+        onFocus={onFocus}
       >
-        <header className={styles.titleBar}>
+        <header
+          className={styles.titleBar}
+          onPointerDown={onDragStart}
+          onPointerMove={onDragMove}
+          onPointerUp={onDragEnd}
+          onPointerCancel={onDragEnd}
+        >
           <div className={styles.lights}>
             <button type="button" className={`${styles.light} ${styles.red}`} onClick={close} aria-label="Close window" />
             <span className={`${styles.light} ${styles.yellow}`} aria-hidden="true" />

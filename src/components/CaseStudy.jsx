@@ -8,7 +8,7 @@ export default function CaseStudy({ title, meta, hero, sections }) {
       <dl className={styles.meta}>
         {meta.map((item, i) => (
           <div key={i} className={styles.metaCard}>
-            <dt className={styles.metaLabel}>{item.label} :</dt>
+            <dt className={styles.metaLabel}>{item.label}</dt>
             <dd className={`${styles.metaValue} ${item.size ? styles[item.size] : ''}`}>
               {item.href ? (
                 <a href={item.href} target="_blank" rel="noopener noreferrer">{item.value}</a>

@@ -1,6 +1,7 @@
 .layer {
   position: fixed;
   inset: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -13,7 +14,7 @@
   display: flex;
   flex-direction: column;
   width: min(var(--window-max-w), 100%);
-  height: 100%;
+  height: min(80vh, 100%);
   overflow: hidden;
   border-radius: var(--window-radius);
   background: var(--window-bg);
@@ -34,18 +35,22 @@
   display: flex;
   align-items: center;
   height: var(--titlebar-h);
-  padding: 0 calc(17 * var(--u)) 0 var(--cs-gutter);
-  border-bottom: 1.5px solid var(--titlebar-border);
+  /* The × sits inside a 32px hit area, so 11px here lines its glyph up with the 20px gutter. */
+  padding: 0 calc(11 * var(--u)) 0 var(--cs-gutter);
+  border-bottom: 1px solid var(--titlebar-border);
+  background: var(--titlebar-bg);
+  user-select: none;
+  touch-action: none;
 }
 
 .lights {
   display: flex;
-  gap: calc(3 * var(--u));
+  gap: calc(10 * var(--u));
 }
 
 .light {
-  width: calc(18 * var(--u));
-  height: calc(18 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
   border-radius: 50%;
 }
 
@@ -69,8 +74,8 @@
 .title {
   flex: 1;
   min-width: 0;
-  margin-left: calc(9 * var(--u));
-  font-size: calc(19 * var(--u));
+  margin-left: calc(15 * var(--u));
+  font-size: calc(18 * var(--u));
   line-height: 1;
   color: var(--titlebar-text);
   white-space: nowrap;
@@ -99,6 +104,19 @@
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Still scrolls with the wheel, trackpad, touch and keyboard — just no visible scrollbar. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hand cursor everywhere inside a window, including text and images. */
+.window,
+.window * {
+  cursor: pointer;
 }
 
 .mobileHeader {
@@ -113,6 +131,7 @@
 
   .window {
     width: 100%;
+    height: 100%;
     border-radius: 0;
   }
 
@@ -172,6 +191,11 @@
 .closeIcon {
   width: calc(14 * var(--u));
   height: calc(14 * var(--u));
+}
+
+/* Windows behind the front one: grey controls, as on macOS. */
+.inactive .light {
+  background: #d0d0d0;
 }
 
 /* Opened from an icon: the zoom in Window.jsx replaces the default fade-in. */

@@ -7,9 +7,9 @@
 }
 
 .thumb {
-  padding: calc(4 * var(--u));
-  margin: calc(-4 * var(--u));
-  border-radius: calc(7 * var(--u));
+  padding: calc(10 * var(--u));
+  margin: calc(-10 * var(--u));
+  border-radius: calc(8 * var(--u));
   transition: background-color 120ms ease;
 }
 
@@ -21,35 +21,36 @@
 }
 
 .label {
-  margin-top: calc(10 * var(--u));
-  padding: 0 calc(4 * var(--u));
-  border-radius: calc(4 * var(--u));
+  margin-top: calc(16 * var(--u));
+  padding: calc(2 * var(--u)) calc(6 * var(--u));
+  border-radius: calc(5 * var(--u));
+  transition: background-color 120ms ease;
   font-size: calc(17 * var(--u));
   line-height: calc(21 * var(--u));
   color: var(--desktop-label);
+  /* Keeps white names readable on the light grey wallpaper. */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 10px rgba(0, 0, 0, 0.3);
   text-align: center;
   white-space: pre-line;
 }
 
-.icon:hover .thumb {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-/* macOS Finder selection: dark rounded box behind the icon, blue pill behind the name. */
+/*
+  Hover and selection share the macOS Finder look: a translucent grey box around
+  the thumbnail and a blue pill behind the name.
+*/
+.icon:hover .thumb,
 .selected .thumb,
-.selected:hover .thumb {
-  background: rgba(0, 0, 0, 0.28);
+.icon:focus-visible .thumb {
+  background: rgba(70, 70, 70, 0.35);
 }
 
-.selected .label {
+.icon:hover .label,
+.selected .label,
+.icon:focus-visible .label {
   background: #0a64d6;
+  text-shadow: none;
 }
 
 .icon:focus-visible .thumb {
-  background: rgba(255, 255, 255, 0.16);
   box-shadow: 0 0 0 2px #fff;
-}
-
-.icon:focus-visible .label {
-  background: #0a64d6;
 }

@@ -17,56 +17,80 @@ function idFromHash() {
   return windows[id] ? id : null
 }
 
-export default function App() {
-  const [openId, setOpenId] = useState(idFromHash)
-  const returnFocusTo = useRef(null)
-  // The icon a window was opened from, so it can zoom out of (and back into) it.
-  const origin = useRef({ id: null, el: null })
+// The URL always points at the front window, so it can be shared or reloaded.
+function setHash(id) {
+  history.replaceState(null, '', window.location.pathname + window.location.search + (id ? `#/${id}` : ''))
+}
 
-  useEffect(() => {
-    const onHashChange = () => setOpenId(idFromHash())
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
+const bringToFront = (list, id) => [...list.filter((w) => w.id !== id), list.find((w) => w.id === id)]
+
+export default function App() {
+  // Open windows, back to front. Each remembers the icon it zoomed out of,
+  // what to focus when it closes, and its step in the cascade.
+  const [open, setOpen] = useState(() => {
+    const id = idFromHash()
+    return id ? [{ id, origin: null, returnFocus: null, cascade: 0 }] : []
+  })
+  const cascade = useRef(0)
 
   const openWindow = useCallback((id, originEl = null) => {
-    returnFocusTo.current = document.activeElement
-    origin.current = { id, el: originEl }
-    window.location.hash = `/${id}`
+    const returnFocus = document.activeElement
+    setOpen((list) => {
+      if (list.some((w) => w.id === id)) return bringToFront(list, id)
+      // Each new window steps down and right from the last; the cascade resets when the desktop is clear.
+      const step = list.length ? cascade.current + 1 : 0
+      cascade.current = step
+      return [...list, { id, origin: originEl, returnFocus, cascade: step }]
+    })
   }, [])
 
-  const closeWindow = useCallback(() => {
-    history.replaceState(null, '', window.location.pathname + window.location.search)
-    setOpenId(null)
+  const focusWindow = useCallback((id) => {
+    setOpen((list) => (list[list.length - 1]?.id === id ? list : bringToFront(list, id)))
   }, [])
 
-  // Return focus to whatever opened the window. Runs after Desktop has dropped `inert`.
+  const closeWindow = useCallback((id, returnFocus) => {
+    setOpen((list) => list.filter((w) => w.id !== id))
+    // Hand focus back to whatever opened it once the window has gone.
+    requestAnimationFrame(() => returnFocus?.focus?.())
+  }, [])
+
+  const frontId = open[open.length - 1]?.id ?? null
+  useEffect(() => setHash(frontId), [frontId])
+
+  // A pasted link or edited URL opens (or raises) that window.
   useEffect(() => {
-    if (!openId && returnFocusTo.current) {
-      returnFocusTo.current.focus?.()
-      returnFocusTo.current = null
+    const onHashChange = () => {
+      const id = idFromHash()
+      if (id) openWindow(id)
     }
-  }, [openId])
-
-  const current = openId ? windows[openId] : null
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [openWindow])
 
   return (
     <>
-      <Desktop inert={Boolean(current)} onOpen={openWindow} />
-      {current && (
-        <Window
-          key={openId}
-          title={current.title}
-          origin={origin.current.id === openId ? origin.current.el : null}
-          onClose={closeWindow}
-        >
-          {current.caseStudy ? (
-            <CaseStudy title={current.title} {...current.caseStudy} />
-          ) : (
-            <Placeholder title={current.title} />
-          )}
-        </Window>
-      )}
+      <Desktop onOpen={openWindow} />
+      {open.map((w, index) => {
+        const content = windows[w.id]
+        return (
+          <Window
+            key={w.id}
+            title={content.title}
+            origin={w.origin}
+            cascade={w.cascade}
+            zIndex={10 + index}
+            active={index === open.length - 1}
+            onFocus={() => focusWindow(w.id)}
+            onClose={() => closeWindow(w.id, w.returnFocus)}
+          >
+            {content.caseStudy ? (
+              <CaseStudy title={content.title} {...content.caseStudy} />
+            ) : (
+              <Placeholder title={content.title} />
+            )}
+          </Window>
+        )
+      })}
     </>
   )
 }

@@ -7,11 +7,12 @@
     Scale unit: 1 design pixel of the 1728 × 857 Figma frame, fitted to the viewport.
     Every size is written as calc(N * var(--u)) so smaller screens show the same composition.
   */
-  --u: clamp(0.6px, min(calc(100vw / 1728), calc(100vh / 857)), 1.25px);
+  --u-base: clamp(0.6px, min(calc(100vw / 1728), calc(100vh / 857)), 1.25px);
+  --u: var(--u-base);
 
   /* Type */
-  --font-text: "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-display: "SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-text: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
   /* Desktop */
   --desktop-frame-w: 1728;
@@ -20,25 +21,35 @@
   --dock-bg: rgba(255, 255, 255, 0.09);
   --dock-border: rgba(255, 255, 255, 0.3);
   --dock-divider: rgba(255, 255, 255, 0.9);
+}
+
+/*
+  Window tokens live on the window layer so they use its own, smaller scale:
+  the popup takes ~70% of the screen width and ~80% of its height.
+*/
+[data-window-layer] {
+  --window-scale: 0.9;
+  --u: calc(var(--u-base) * var(--window-scale));
 
   /* Window */
   --window-max-w: calc(1353 * var(--u));
   --window-bg: #f5f5f5;
-  --window-radius: calc(12 * var(--u));
-  --window-shadow: 0 24px 70px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.25);
-  --titlebar-h: calc(48 * var(--u));
-  --titlebar-border: #eae2e2;
-  --titlebar-text: #b5b5b5;
-  --light-red: #ff0000;
-  --light-yellow: #ffee00;
-  --light-green: #00ff48;
+  --window-radius: calc(28 * var(--u));
+  --window-shadow: none;
+  --titlebar-h: calc(46 * var(--u));
+  --titlebar-bg: #ffffff;
+  --titlebar-border: #ececec;
+  --titlebar-text: #86868b;
+  --light-red: #fd5d5c;
+  --light-yellow: #fac900;
+  --light-green: #34c75a;
 
   /* Case study */
-  --cs-gutter: calc(45 * var(--u));
+  --cs-gutter: calc(27 * var(--u));
   --cs-card-bg: #ffffff;
-  --cs-card-radius: calc(16 * var(--u));
+  --cs-card-radius: calc(17 * var(--u));
   --cs-card-pad: calc(27 * var(--u));
-  --cs-gap: calc(24 * var(--u));
+  --cs-gap: calc(27 * var(--u));
   --cs-heading: #000000;
   --cs-body: #505050;
   --cs-meta-radius: calc(6 * var(--u));
@@ -47,7 +58,13 @@
 /* Tablets and phones use their own layouts at a fixed, comfortable size. */
 @media (max-width: 899px) {
   :root {
-    --u: 0.8px;
+    --u-base: 0.8px;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-window-layer] {
+    --window-scale: 1;
   }
 }
 
@@ -65,8 +82,9 @@ body,
 
 body {
   margin: 0;
-  background: #0b4a53;
+  background: #a3a3a3;
   font-family: var(--font-text);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;

@@ -2,25 +2,27 @@
   display: flex;
   flex-direction: column;
   gap: var(--cs-gap);
-  padding: calc(57 * var(--u)) var(--cs-gutter) var(--cs-gap);
+  padding: var(--cs-gutter);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: calc(68 * var(--u));
+  font-size: calc(40 * var(--u));
   font-weight: 500;
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
   color: var(--cs-heading);
   text-align: center;
+  /* Optically centred between the title bar and the details cards (measured on the glyphs). */
+  margin-top: calc(9.5 * var(--u));
 }
 
 .meta {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: calc(28 * var(--u));
-  margin: calc(30 * var(--u)) 0 calc(9 * var(--u));
+  gap: var(--cs-gap);
+  margin: calc(10 * var(--u)) 0 0;
 }
 
 .metaCard {
@@ -88,8 +90,8 @@
 }
 
 .body {
-  /* Scales with the design but never below a readable 14px. */
-  font-size: max(14px, calc(18 * var(--u)));
+  /* Scales with the design but never below a readable 13px. */
+  font-size: max(13px, calc(18 * var(--u)));
   line-height: 1.42;
   color: var(--cs-body);
 }
@@ -97,8 +99,8 @@
 .images {
   display: flex;
   flex-direction: column;
-  gap: calc(21 * var(--u));
-  margin-top: calc(40 * var(--u));
+  gap: var(--cs-gap);
+  margin-top: var(--cs-gap);
 }
 
 @media (max-width: 899px) {
