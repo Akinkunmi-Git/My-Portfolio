@@ -1,4 +1,5 @@
 import { smcMedical } from './case-studies/smc-medical.js'
+import { tapplay } from './case-studies/tapplay.js'
 
 /*
   Desktop icon positions come from the 1728 × 857 homepage frame.
@@ -14,7 +15,7 @@ export const projects = [
   { id: 'belleza-world', title: 'Belleza World', label: 'Belleza World', x: 1255, y: 332 },
   { id: 'tappplay-landing-page', title: 'Tappplay Landing page', label: 'Tappplay\nLanding page', x: 582, y: 342.5 },
   { id: 'instapass', title: 'InstaPass', label: 'InstaPass', x: 845.5, y: 380.5 },
-  { id: 'tappplay', title: 'Tappplay', label: 'Tappplay', x: 1064, y: 460 },
+  { id: 'tappplay', title: 'Tapplay', label: 'Tappplay', x: 1064, y: 460, caseStudy: tapplay },
   { id: 'kruzin-connect', title: 'Kruzin Connect', label: 'Kruzin Connect', x: 471.5, y: 524 },
   { id: 'breadcrumbz', title: 'Breadcrumbz', label: 'Breadcrumbz', x: 862, y: 552.5 },
 ].map((project) => ({

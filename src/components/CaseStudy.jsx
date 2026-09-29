@@ -1,9 +1,10 @@
 import styles from './CaseStudy.module.css'
 
-export default function CaseStudy({ title, meta, hero, sections }) {
+// `heading` overrides the page title when it differs from the window title.
+export default function CaseStudy({ title, heading = title, meta, hero, sections }) {
   return (
     <article className={styles.caseStudy}>
-      <h2 className={styles.title}>{title}</h2>
+      <h2 className={styles.title}>{heading}</h2>
 
       <dl className={styles.meta}>
         {meta.map((item, i) => (
@@ -22,24 +23,50 @@ export default function CaseStudy({ title, meta, hero, sections }) {
 
       <Media image={hero} className={styles.hero} eager />
 
-      {sections.map((section, i) => (
-        <section key={i} className={styles.card}>
-          {section.heading && <h3 className={styles.heading}>{section.heading}</h3>}
-          <p className={styles.body}>{section.body}</p>
-          {section.images && (
-            <div className={styles.images}>
-              {section.images.map((image) => (
-                <Media key={image.src} image={image} className={styles.image} />
-              ))}
-            </div>
-          )}
-        </section>
-      ))}
+      {sections.map((section, i) =>
+        section.columns ? (
+          <div key={i} className={styles.columns}>
+            {section.columns.map((column, j) => (
+              <Section key={j} section={column} />
+            ))}
+          </div>
+        ) : (
+          <Section key={i} section={section} />
+        ),
+      )}
     </article>
   )
 }
 
-// Phones get the crop from the mobile design; everything wider uses the desktop crop.
+function Section({ section }) {
+  const paragraphs = Array.isArray(section.body) ? section.body : [section.body]
+  return (
+    <section className={styles.card}>
+      {section.heading && <h3 className={styles.heading}>{section.heading}</h3>}
+      {paragraphs.map((text, i) => (
+        <p key={i} className={styles.body}>{text}</p>
+      ))}
+      {section.images && (
+        <div className={styles.images}>
+          {section.images.map((image, i) =>
+            // A nested array is a row of images shown side by side.
+            Array.isArray(image) ? (
+              <div key={i} className={styles.imageRow}>
+                {image.map((pair) => (
+                  <Media key={pair.src} image={pair} className={styles.image} />
+                ))}
+              </div>
+            ) : (
+              <Media key={image.src} image={image} className={styles.image} />
+            ),
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
+// Phones get the smaller mobile export; everything wider uses the desktop one.
 function Media({ image, className, eager = false }) {
   return (
     <picture>

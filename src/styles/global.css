@@ -49,7 +49,7 @@
   --cs-card-bg: #ffffff;
   --cs-card-radius: calc(17 * var(--u));
   --cs-card-pad: calc(27 * var(--u));
-  --cs-gap: calc(27 * var(--u));
+  --cs-gap: calc(18 * var(--u));
   --cs-heading: #000000;
   --cs-body: #505050;
   --cs-meta-radius: calc(6 * var(--u));

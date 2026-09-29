@@ -1,9 +1,7 @@
-/*
-  Copy is transcribed from the SMC mobile design (the corrected version).
-  Images are exported from the original files in the SMC image folder:
-  2400px wide for desktop, 760px wide (`-mobile`) for phones.
-*/
-const SIZES = {
+import { imageSet } from './images.js'
+
+// Copy is transcribed from the SMC mobile design (the corrected version).
+const img = imageSet('smc-medical', {
   hero: [2400, 1421],
   problem: [2400, 1421],
   solution: [2400, 1421],
@@ -13,22 +11,7 @@ const SIZES = {
   'demo-service-lines': [2400, 1451],
   'demo-how-it-works': [2400, 1168],
   'demo-forms': [2400, 2371],
-}
-
-const img = (name, alt) => {
-  const [width, height] = SIZES[name]
-  return {
-    src: `/assets/projects/smc-medical/${name}.webp`,
-    width,
-    height,
-    alt,
-    mobile: {
-      src: `/assets/projects/smc-medical/${name}-mobile.webp`,
-      width: 760,
-      height: Math.round((760 * height) / width),
-    },
-  }
-}
+})
 
 export const smcMedical = {
   meta: [
@@ -43,12 +26,12 @@ export const smcMedical = {
       body: 'Selected Medical Consultants (SMC) is a healthcare revenue-cycle consulting firm that helps medical providers recover lost revenue and navigate the complexities of insurance reimbursement from eligibility to reimbursement. The company also operates specialized care divisions, including post-op recovery and adult residential care. Its website serves as the firm’s digital front door, making complex services easier to understand, showcasing its divisions and expertise, building trust with healthcare providers, and guiding visitors toward requesting its services.',
     },
     {
-      heading: 'Problem:',
+      heading: 'Problem',
       body: 'SMC’s services are complex, covering technical revenue-cycle work such as denials, appeals, coding, compliance, and recovery, alongside several specialized care divisions. The challenge was to organize all of this into a clear and credible experience for busy healthcare providers who need to understand the right service quickly. The website needed to communicate SMC’s expertise, build trust, and make it easy for visitors to find the services relevant to their needs and take the next step.',
       images: [img('problem', '“Our Commitment to Excellence” section shown on a laptop')],
     },
     {
-      heading: 'Solution:',
+      heading: 'Solution',
       body: 'The site leads with a clear value proposition—“Guiding Healthcare Providers, From Eligibility to Reimbursement” and then breaks down the complexity behind it. The mission is explained in simple terms, while the different care divisions are presented as clear, scannable cards. An “On-Demand Services” section allows providers to choose specific services without committing to a long-term contract. A transparent consulting and engagement model sets expectations, while a simple “How It Works” flow makes the process easy to understand. Clear request forms and “Request Services” calls-to-action guide visitors toward taking the next step. The result is a professional and approachable experience that makes a complex healthcare service easier to understand and navigate.',
       images: [img('solution', '“On Demand Services” pricing section shown on a laptop')],
     },
