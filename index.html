@@ -6,14 +6,15 @@
     <!-- Tints the phone status bar and browser chrome to match the wallpaper. -->
     <meta name="theme-color" content="#bcbcbc" />
     <!--
-      Opened from the Home Screen, the site runs full-screen without browser bars;
-      black-translucent lets the wallpaper run behind the status bar.
+      Opened from the Home Screen, the site runs without browser bars. The status bar
+      uses the default (opaque, theme-coloured) style: on iOS 26, black-translucent
+      makes iOS blur the top of the page and leaves a gap at the bottom (WebKit bug 301108).
     -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Akinkunmi" />
     <title>Akinkunmi Victor — Portfolio</title>
     <meta name="description" content="Portfolio of Akinkunmi Victor, product designer and developer." />
