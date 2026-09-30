@@ -1,6 +1,11 @@
 .desktop {
-  position: relative;
-  height: 100%;
+  /*
+    Pinned to every screen edge rather than `height: 100%`: opened from the iPhone
+    Home Screen, 100% stops short of the status-bar and home-indicator areas,
+    whereas a fixed full-screen layer covers the whole display.
+  */
+  position: fixed;
+  inset: 0;
   min-height: 600px;
   overflow: hidden;
   /* Keeps the icon/dock layering inside the desktop, so windows always sit on top. */
