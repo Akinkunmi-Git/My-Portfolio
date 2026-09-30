@@ -1,8 +1,6 @@
 .desktop {
   position: relative;
   height: 100%;
-  /* On phones, extend under the browser's toolbars (large viewport) so the wallpaper fills the whole screen. */
-  height: 100lvh;
   min-height: 600px;
   overflow: hidden;
   /* Keeps the icon/dock layering inside the desktop, so windows always sit on top. */
