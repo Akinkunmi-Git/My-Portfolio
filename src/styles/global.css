@@ -80,6 +80,11 @@ body,
   height: 100%;
 }
 
+/* Grey behind the phone status bar and toolbars, so no black strips show. */
+html {
+  background: #b0b0b0;
+}
+
 body {
   margin: 0;
   background: #a3a3a3;

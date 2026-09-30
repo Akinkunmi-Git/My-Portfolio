@@ -71,7 +71,8 @@
 
 @media (max-width: 599px) {
   .dock {
-    bottom: calc(16px + env(safe-area-inset-bottom));
+    /* Lift the dock above the browser toolbar (the gap between the large and small viewport). */
+    bottom: calc(16px + env(safe-area-inset-bottom) + (100lvh - 100svh));
     gap: 10px;
     padding: 8px 10px;
     border-radius: 20px;
