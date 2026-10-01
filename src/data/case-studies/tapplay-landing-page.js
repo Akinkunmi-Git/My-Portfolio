@@ -3,7 +3,7 @@ import { imageSet } from './images.js'
 // Copy, layout and images are transcribed from the Tapplay Landing Page case-study design.
 const img = imageSet('tapplay-landing-page', {
   hero: [2400, 1500],
-  challenge: [2400, 1728],
+  challenge: [2400, 1651],
   'design-approach': [2400, 2100],
 })
 

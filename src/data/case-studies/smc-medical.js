@@ -16,23 +16,23 @@ const img = imageSet('smc-medical', {
 export const smcMedical = {
   meta: [
     { label: 'Platform', value: 'B2B / Healthcare' },
-    { label: 'Year', value: '2024' },
+    { label: 'Year', value: '2026' },
     { label: 'Tool', value: 'Figma and Wordpress' },
-    { label: 'Duration', value: '4 Weeks' },
+    { label: 'Duration', value: '2 Weeks' },
   ],
   hero: img('hero', 'SMC Medical Consultants homepage shown on a laptop'),
   sections: [
     {
-      body: 'Selected Medical Consultants (SMC) is a healthcare revenue-cycle consulting firm that helps medical providers recover lost revenue and navigate the complexities of insurance reimbursement from eligibility to reimbursement. The company also operates specialized care divisions, including post-op recovery and adult residential care. Its website serves as the firm’s digital front door, making complex services easier to understand, showcasing its divisions and expertise, building trust with healthcare providers, and guiding visitors toward requesting its services.',
+      body: 'Selected Medical Consultants (SMC) is a healthcare consulting firm that helps medical providers manage insurance reimbursement and recover lost revenue. The company also offers specialized care services, including post-op recovery and adult residential care. The website makes these services easy to understand, builds trust, and guides healthcare providers toward requesting services.',
     },
     {
       heading: 'Problem',
-      body: 'SMC’s services are complex, covering technical revenue-cycle work such as denials, appeals, coding, compliance, and recovery, alongside several specialized care divisions. The challenge was to organize all of this into a clear and credible experience for busy healthcare providers who need to understand the right service quickly. The website needed to communicate SMC’s expertise, build trust, and make it easy for visitors to find the services relevant to their needs and take the next step.',
+      body: 'SMC offers complex revenue-cycle services, including denials, appeals, coding, compliance, and recovery, alongside specialized care services. The challenge was to organize this information into a clear and credible experience that helps busy healthcare providers quickly find the right service. The website also needed to communicate SMC’s expertise, build trust, and make it easy for visitors to take the next step.',
       images: [img('problem', '“Our Commitment to Excellence” section shown on a laptop')],
     },
     {
       heading: 'Solution',
-      body: 'The site leads with a clear value proposition—“Guiding Healthcare Providers, From Eligibility to Reimbursement” and then breaks down the complexity behind it. The mission is explained in simple terms, while the different care divisions are presented as clear, scannable cards. An “On-Demand Services” section allows providers to choose specific services without committing to a long-term contract. A transparent consulting and engagement model sets expectations, while a simple “How It Works” flow makes the process easy to understand. Clear request forms and “Request Services” calls-to-action guide visitors toward taking the next step. The result is a professional and approachable experience that makes a complex healthcare service easier to understand and navigate.',
+      body: 'The website starts with a clear message: “Guiding Healthcare Providers, From Eligibility to Reimbursement.” Services are grouped into clear sections, making it easy to find the right support. Care divisions are shown in simple cards, while on-demand services give providers more flexibility. A simple “How It Works” section explains the process, with clear “Request Services” buttons guiding visitors to the next step. The result is a clear, professional website that makes SMC’s services easy to understand.',
       images: [img('solution', '“On Demand Services” pricing section shown on a laptop')],
     },
     {
@@ -41,12 +41,12 @@ export const smcMedical = {
     },
     {
       heading: 'Design Approach',
-      body: 'The core of the approach was balancing authority with clarity. A calm deep green and cream palette creates a professional and trustworthy feel, while real photography of care settings keeps the experience human. The main focus was structuring SMC’s wide range of services into clear sections, divisions, service lines, engagement models, and process steps so healthcare providers could quickly find what they needed without feeling overwhelmed. Consistent “Request Services” calls-to-action and simple request forms keep the next step clear and accessible throughout the site.',
+      body: 'The goal was to make SMC feel professional while keeping the website simple and easy to use. A deep green and cream color palette creates a calm and trustworthy look, while real photos make the site feel more human. Services are grouped into clear sections so providers can quickly find what they need. Consistent “Request Services” buttons and simple forms make it easy to take the next step.',
       images: [img('design-approach', 'Collage of SMC Medical Consultants page designs')],
     },
     {
       heading: 'Demos',
-      body: 'The SMC experience brings together the key parts of the website, from the mission-led homepage and “Eligibility to Reimbursement” hero to the Divisions section, On-Demand Services, Service Lines, Engagement Models, and “How It Works” process. Service and placement request forms provide clear paths for providers to take action. The website was designed responsively for desktop and mobile, with the screens presented in browser mockups to reflect the primary web experience while maintaining a consistent experience across mobile.',
+      body: 'The SMC website brings together the key services and information in one clear experience. The homepage introduces the brand and its “Eligibility to Reimbursement” message, followed by Divisions, On-Demand Services, Service Lines, Engagement Models, and “How It Works.” Simple request forms give providers a clear way to get started. The website was designed for both desktop and mobile, with the main screens presented in browser mockups.',
       images: [
         img('demo-divisions', '“Divisions of Selected Medical Consultants” section'),
         img('demo-engagement-models', '“Engagement Models Built Around Your Needs” section'),
@@ -57,7 +57,7 @@ export const smcMedical = {
     },
     {
       heading: 'Reflection',
-      body: 'Designing and developing the SMC site taught me how to personally take complex, technical information and turn it into a clear, trustworthy experience. I had to make decisions about what information providers needed first, how services should be grouped, and how each section should guide them toward the next step without feeling overwhelmed. Carrying the work from Figma into a live WordPress build also strengthened my ability to think beyond the design file and consider how my decisions would translate into the final product. One thing I would refine next time is simplifying some of the content even further, especially in areas where multiple services and details compete for attention.',
+      body: 'Working on SMC taught me how to make complex information simple and easy to understand. I learned how to group services clearly and guide users through the website without making it feel crowded. Building the site from Figma in WordPress also helped me understand how design choices work in a real website. Next time, I would simplify some sections even more.',
     },
   ],
 }

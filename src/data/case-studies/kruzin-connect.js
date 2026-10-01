@@ -19,35 +19,35 @@ export const kruzinConnect = {
   hero: img('hero', 'Kruzin Connect website on a laptop and booking screen on a phone'),
   sections: [
     {
-      body: 'Kruzin Connect is a ride-hailing and mobility platform that connects riders with drivers for safe, reliable, and stress-free transportation. Riders can set a destination, get matched with a nearby driver, track their trip in real time, pay in-app, and access built-in safety features when needed. The platform is designed to reduce transportation barriers and make dependable mobility more accessible, including for people traveling to medical appointments, work, and community services. The product spans both a marketing website and a mobile app.',
+      body: 'Kruzin Connect is a ride-hailing platform that connects riders with drivers for safe and reliable transportation. Riders can set a destination, find a nearby driver, track their trip, pay in the app, and use safety features when needed. The platform supports everyday trips, including travel to work, medical appointments, and community services. The product includes both a website and mobile app.',
     },
     {
       heading: 'Problem',
-      body: 'For many people, reliable transportation is a genuine barrier, especially when getting to appointments, work, or essential services. Existing options may not always feel accessible, safe, or dependable, creating friction throughout the journey. The challenge was to design a mobility experience that makes booking and getting around feel simple and reassuring, while keeping riders informed from the moment they request a ride to the moment they arrive. The experience also needed to communicate the service clearly across both the marketing website and mobile app.',
+      body: 'Reliable transportation can be a challenge, especially when getting to work, appointments, or essential services. The goal was to make booking and taking a ride simple, safe, and easy to follow. Riders needed clear information from booking to arrival, while the website and app needed to clearly explain the service.',
       images: [img('problem', '“Our Mission” section of the Kruzin Connect website on a laptop')],
     },
     {
       heading: 'Solution',
-      body: 'Kruzin Connect makes getting a ride feel simple and reassuring. Riders enter their destination, get matched with a nearby driver, and see everything they need in one place, including driver details and ratings, live location, ETA, and safety options such as call, chat, and trip sharing. In-app payments, a wallet, and ride history keep the experience connected beyond the trip itself. The marketing website explains the service and builds trust, while the mobile app supports the day-to-day journey, all brought together through a friendly green visual identity that communicates approachability, safety, and reliability.',
+      body: 'Kruzin Connect makes booking a ride simple and clear. Riders can enter a destination, get matched with a nearby driver, and see driver details, ratings, live location, and ETA. Safety features like call, chat, and trip sharing are also built into the app. Payments, wallet, and ride history keep everything in one place. The website explains the service, while the app supports the full ride experience.',
       images: [img('solution', 'Destination search and driver-on-the-way screens')],
     },
     {
       heading: 'My Role',
-      body: 'The Kruzin Connect experience was designed end to end in Figma, covering both the marketing website and mobile app. The work included mapping the rider journey, designing the booking and tracking flows, and creating the visual system that connects both experiences. The marketing website was then developed in WordPress, carrying the approved design from Figma into a working product while keeping the visual direction consistent across the experience.',
+      body: 'The Kruzin Connect experience was designed in Figma across the marketing website and mobile app. The work covered the rider journey, booking and tracking flows, and the visual system connecting both experiences. The marketing website was then built in WordPress, bringing the Figma designs into a working website while keeping the brand and experience consistent.',
     },
     {
       heading: 'User Flow',
-      body: 'A rider opens the app, sets their pickup and destination, and gets matched with a nearby driver. From there, they can track the driver’s approach in real time, view the driver’s details and rating, and stay connected through call or chat. After the trip, they complete their payment, view their ride history, and can invite friends to the platform—all within one connected experience.',
+      body: 'A rider opens the app, enters their pickup and destination, and gets matched with a nearby driver. They can track the driver, view their details and rating, and stay connected through calls or chat. After the trip, they can pay, check their ride history, and invite friends—all in one simple experience.',
       images: [img('user-flow', 'Ride booking, live route, payment and trip history screens')],
     },
     {
       heading: 'Demos',
-      body: 'The experience brings together the marketing website and the core rider journey, from the “Where do you want to go?” booking screen and live map to driver matching, real-time tracking, driver details, and safety features. Riders can also manage in-app payments and their wallet, then access their ride history after each trip. The website is presented in a browser mockup, while the app is shown in phone mockups to reflect the two main parts of the experience.',
+      body: 'The experience covers both the marketing website and the rider journey. Riders can book a trip, get matched with a driver, track the ride, view driver details, and access safety features. They can also manage payments, their wallet, and ride history. The website is shown in a browser mockup, while the app is presented in phone mockups.',
       images: [img('user-flow', 'Ride booking, live route, payment and trip history screens')],
     },
     {
       heading: 'Reflection',
-      body: 'Designing Kruzin Connect taught me how much small design decisions can influence trust in a mobility experience. I was responsible for shaping the rider journey from booking and driver matching through real-time tracking, payment, and ride history, while also designing the marketing website that introduces the service. This meant deciding what information riders needed at each stage, where safety features should appear, and how to keep the experience clear across both the mobile app and website. Building the website in WordPress also gave me a closer understanding of how those design decisions translate into a live product. One decision that shaped the experience was keeping important safety and driver information visible during the ride rather than making riders search for it when they needed it.',
+      body: 'Working on Kruzin Connect taught me how small design choices can build trust. I worked on the rider journey, from booking and driver matching to tracking, payment, and ride history, as well as the marketing website. I learned how to show the right information at each stage and keep safety features easy to access. Building the website in WordPress also helped me understand how the design works as a real product.',
     },
   ],
 }

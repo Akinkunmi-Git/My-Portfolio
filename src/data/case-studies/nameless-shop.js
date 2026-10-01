@@ -36,26 +36,26 @@ export const namelessShop = {
     },
     {
       heading: 'Problem',
-      body: 'Shared ownership of a fashion brand is an unfamiliar idea, and it asks a lot from a single platform. NamelessShop had to work as both a normal online store and a membership system, handling different user tiers, owner perks, and the code-claiming process that turns a customer into a co-owner without overwhelming users. It also needed a proper admin backend to manage the brand and transactional emails to support the experience. The challenge was making an unconventional ownership model feel simple and desirable while creating a clear, connected experience for different types of users.',
+      body: 'Shared ownership is a new idea for many shoppers, so NamelessShop needed to make the process easy to understand. The platform had to work as an online store while also supporting memberships, owner benefits, and code claiming. It also needed an admin system and transactional emails to support the full experience. The main challenge was making shared ownership feel simple while keeping the experience clear for different types of users.',
       images: [img('problem', 'NamelessShop brand page shown on a laptop')],
     },
     {
       heading: 'Solution',
-      body: 'The platform brings shopping and ownership together in one connected experience. User dashboards make each member’s status and benefits clear, while the Pro owner tier provides exclusive access and a simple code-claiming flow helps new owners get started. An admin dashboard gives the brand control over products, users, and orders, while consistent transactional emails extend the experience beyond the platform. The experience is tied together with bold, energetic streetwear branding that makes ownership feel aspirational rather than transactional.',
+      body: 'The platform brings shopping and ownership together in one simple experience. User dashboards show each member’s status and benefits, while the Pro tier gives owners extra access. A simple code-claiming flow helps new owners get started. The admin dashboard manages products, users, and orders, while transactional emails support the experience. Bold streetwear branding gives the platform a strong and aspirational feel.',
       images: [img('solution', '“How We Make It Easy” section shown on a laptop')],
     },
     {
       heading: 'My Role',
-      body: 'The full NamelessShop experience was designed in Figma, covering the user journeys, membership and tier structure, storefront, account dashboards, and admin experience. The work focused on creating a consistent system that could support both the shopping experience and the brand’s ownership model, while keeping each flow clear for its specific type of user. From the storefront to the admin backend, every part of the platform was designed to feel connected and aligned with the Nameless brand.',
+      body: 'The full NamelessShop experience was designed in Figma, covering the storefront, memberships, user dashboards, and admin system. The goal was to keep the shopping and ownership experiences clear and connected. Each part of the platform was designed for its specific users while keeping the same Nameless brand throughout.',
     },
     {
       heading: 'Design Approach',
-      body: 'The core of the approach was holding a bold streetwear identity together across a large, multi-surface system—from product discovery, product details, add-to-cart and checkout to the user dashboard, Pro dashboard, account, admin, and transactional emails. An energetic palette and strong typography give the brand its edge, while a consistent layout language keeps every surface feeling like one connected product. The key design problem was making the ownership model easy to understand at a glance: clearly showing a user’s tier, what they’ve unlocked, and what ownership gets them, while keeping everyday shopping actions like viewing products, adding to cart, and checking out simple and familiar.',
+      body: 'The goal was to keep the bold streetwear style consistent across the entire platform. This included product pages, add-to-cart, checkout, user dashboards, Pro accounts, admin, and emails. Strong typography and an energetic visual style give the brand its character, while a consistent layout keeps everything connected. The main focus was making ownership easy to understand, including each user’s tier, benefits, and available features, while keeping shopping simple.',
       images: [img('design-approach', 'Collage of NamelessShop page designs')],
     },
     {
       heading: 'Demos',
-      body: 'The experience brings together the full NamelessShop journey, from browsing products and viewing product details to adding items to the cart and completing checkout. From there, users can manage their account, view their membership status and benefits, or access the Pro dashboard as an owner. The Admin dashboard gives the brand control over products, users, and orders, while transactional email templates carry key moments of the journey beyond the platform. Because the experience is dashboard-heavy, the screens are presented in browser mockups where the layouts read most clearly, with the design structured to adapt across mobile as well.',
+      body: 'The NamelessShop experience covers the full journey, from browsing products to adding items to the cart and checking out. Users can manage their accounts, view their membership and benefits, and access the Pro dashboard. The Admin dashboard gives the brand control over products, users, and orders, while email templates support key parts of the journey. The screens are shown in browser mockups and designed to work across mobile as well.',
       images: [
         img('user-dashboard-1', 'User dashboard'),
         img('user-dashboard-2', 'User dashboard, purchases'),
@@ -73,7 +73,7 @@ export const namelessShop = {
     },
     {
       heading: 'Reflection',
-      body: 'Designing NamelessShop taught me to think about the platform as one connected system. I had to keep the experience consistent across the storefront, dashboards, Pro experience, admin, and emails. It also showed me the importance of clear status and hierarchy when a product has different users, tiers, and benefits.',
+      body: 'Working on NamelessShop taught me to think of a product as one connected system. I learned how to keep the experience consistent across the store, dashboards, Pro experience, admin, and emails. It also showed me how important clear status and hierarchy are when users have different tiers and benefits.',
     },
   ],
 }
