@@ -17,7 +17,8 @@ const CASCADE_STEP = 28
 
 // `width` (design px) gives a narrower window that is only as tall as its content; `showTitle` hides the title-bar text.
 // `position` ({ left, top }) opens the window at a set spot instead of centred.
-export default function Window({ title, width, minWidth = 0, height, maxHeight, position, showTitle = true, origin, cascade = 0, zIndex, active, onFocus, onClose, children }) {
+// `closeRequest` changing asks the window to close (e.g. its dock/desktop icon was clicked again).
+export default function Window({ closeRequest, title, width, minWidth = 0, height, maxHeight, position, showTitle = true, origin, cascade = 0, zIndex, active, onFocus, onClose, children }) {
   const ref = useRef(null)
   const closing = useRef(false)
   const titleId = useId()
@@ -56,6 +57,11 @@ export default function Window({ title, width, minWidth = 0, height, maxHeight, 
     )
     animation.onfinish = onClose
   }
+
+  useEffect(() => {
+    if (closeRequest) close()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [closeRequest])
 
   const onKeyDown = (event) => {
     if (event.key === 'Escape') close()

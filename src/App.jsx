@@ -54,8 +54,17 @@ export default function App() {
     return id ? [{ id, origin: null, returnFocus: null, cascade: 0 }] : []
   })
   const cascade = useRef(0)
+  const openRef = useRef(open)
+  openRef.current = open
+  // Bumped per window to ask it to close itself (so it plays its zoom-back animation).
+  const [closeRequests, setCloseRequests] = useState({})
 
   const openWindow = useCallback((id, originEl = null) => {
+    // Clicking the icon of a window that's already open closes it again.
+    if (originEl && openRef.current.some((w) => w.id === id)) {
+      setCloseRequests((r) => ({ ...r, [id]: (r[id] || 0) + 1 }))
+      return
+    }
     const returnFocus = document.activeElement
     setOpen((list) => {
       if (list.some((w) => w.id === id)) return bringToFront(list, id)
@@ -105,6 +114,7 @@ export default function App() {
             position={content.position}
             showTitle={content.showTitle}
             origin={w.origin}
+            closeRequest={closeRequests[w.id]}
             cascade={w.cascade}
             zIndex={10 + index}
             active={index === open.length - 1}
