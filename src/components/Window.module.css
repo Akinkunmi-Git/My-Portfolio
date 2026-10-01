@@ -263,15 +263,14 @@
     display: none;
   }
 
+  /* Same plain grey × as the desktop title bar. */
   .compact .mobileClose {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid #e6e6e6;
-    background: #ffffff;
-    color: #111111;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: var(--titlebar-text);
   }
 
   .compact .mobileClose:focus-visible {

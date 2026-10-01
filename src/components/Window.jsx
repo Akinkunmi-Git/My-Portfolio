@@ -142,7 +142,7 @@ export default function Window({ title, width, minWidth = 0, height, maxHeight, 
           {/* Small windows on phones float as cards with just a close button. */}
           <button type="button" className={styles.mobileClose} onClick={close} aria-label="Close window">
             <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
-              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
             </svg>
           </button>
         </header>
