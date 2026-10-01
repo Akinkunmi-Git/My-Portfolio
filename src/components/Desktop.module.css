@@ -10,8 +10,11 @@
   overflow: hidden;
   /* Keeps the icon/dock layering inside the desktop, so windows always sit on top. */
   isolation: isolate;
-  /* The gradient itself is drawn by <Wallpaper />; this colour shows while it loads. */
-  background: #a3a3a3;
+  /*
+    The gradient itself is drawn by <Wallpaper />. iOS also uses this colour for the
+    Home Screen app's status bar, so it matches the wallpaper's top edge (#bbbbbb).
+  */
+  background: #bbbbbb;
 }
 
 .icons {

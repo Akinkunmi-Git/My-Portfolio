@@ -102,7 +102,18 @@
 .columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--cs-gap);
+  column-gap: var(--cs-gap);
+}
+
+/*
+  Each card shares the parent's rows (heading / text / images), so both images
+  start at the same height even when one card's text wraps onto more lines.
+*/
+.columns > .card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
 }
 
 /* Two images side by side; each keeps its own shape, aligned to the top. */
@@ -124,6 +135,15 @@
   .columns,
   .imageRow {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns {
+    row-gap: var(--cs-gap);
+  }
+
+  .columns > .card {
+    display: block;
+    grid-row: auto;
   }
 
   .meta {
