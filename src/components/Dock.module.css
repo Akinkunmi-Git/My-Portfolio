@@ -47,26 +47,41 @@
   background: var(--dock-divider);
 }
 
+/* White pill label with a small pointer, shown above the icon on hover (as in the reference). */
 .tooltip {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 16 * var(--u));
-  transform: translateX(-50%);
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(30, 30, 30, 0.82);
-  color: #fff;
+  bottom: calc(100% + 14 * var(--u));
+  transform: translate(-50%, 4px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
   font-size: 13px;
+  font-weight: 500;
   line-height: 16px;
   white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 120ms ease;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #ffffff;
+  border-bottom: 0;
 }
 
 .item:hover .tooltip,
 .item:focus-visible .tooltip {
   opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 @media (max-width: 599px) {

@@ -80,16 +80,9 @@ body,
   height: 100%;
 }
 
-/*
-  Grey behind the phone status bar and toolbars, so no black strips show.
-  Opened from the iPhone Home Screen, iOS gives the page a height that stops short of the
-  bottom edge; that leftover strip shows this background, so it matches the wallpaper's
-  bottom edge (#999) with the same film grain to blend in.
-*/
+/* White behind the phone status bar and toolbars (top and bottom strips). */
 html {
-  background-color: #999999;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-blend-mode: overlay;
+  background: #ffffff;
 }
 
 body {

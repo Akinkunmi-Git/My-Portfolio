@@ -3,6 +3,8 @@ import Desktop from './components/Desktop.jsx'
 import Window from './components/Window.jsx'
 import CaseStudy from './components/CaseStudy.jsx'
 import Placeholder from './components/Placeholder.jsx'
+import AboutMe from './components/AboutMe.jsx'
+import Notes from './components/Notes.jsx'
 import { projects } from './data/projects.js'
 import { dockItems } from './data/dock.js'
 
@@ -11,6 +13,26 @@ const windows = Object.fromEntries([
   ...projects.map((p) => [p.id, { title: p.title, caseStudy: p.caseStudy }]),
   ...dockItems.filter((d) => d.type === 'window').map((d) => [d.id, { title: d.name }]),
 ])
+
+// Dock windows with their own designed content.
+// About Me: ~57% of the screen tall, opening left of centre like the reference; wide enough for one-line details.
+Object.assign(windows['about-me'], {
+  Content: AboutMe,
+  width: 680,
+  minWidth: 540,
+  maxHeight: '57vh',
+  position: { left: '15.4vw', top: '25.4vh' },
+  showTitle: false,
+})
+
+// Notes: ~73% of the screen tall at a fixed height, opening right of centre like the reference.
+Object.assign(windows.notes, {
+  Content: Notes,
+  width: 1050,
+  minWidth: 860,
+  height: '73vh',
+  position: { left: '37.9vw', top: '6.7vh' },
+})
 
 function idFromHash() {
   const id = window.location.hash.replace(/^#\/?/, '')
@@ -76,6 +98,12 @@ export default function App() {
           <Window
             key={w.id}
             title={content.title}
+            width={content.width}
+            minWidth={content.minWidth}
+            maxHeight={content.maxHeight}
+            height={content.height}
+            position={content.position}
+            showTitle={content.showTitle}
             origin={w.origin}
             cascade={w.cascade}
             zIndex={10 + index}
@@ -83,7 +111,9 @@ export default function App() {
             onFocus={() => focusWindow(w.id)}
             onClose={() => closeWindow(w.id, w.returnFocus)}
           >
-            {content.caseStudy ? (
+            {content.Content ? (
+              <content.Content />
+            ) : content.caseStudy ? (
               <CaseStudy title={content.title} {...content.caseStudy} />
             ) : (
               <Placeholder title={content.title} />

@@ -1,0 +1,136 @@
+/* Values come from the Notes design (exported at 2x; a 1119px-wide window at 1x). */
+.notes {
+  display: grid;
+  grid-template-columns: calc(300 * var(--u)) minmax(0, 1fr);
+  /* Fill the window so the note scrolls on its own while the sidebar stays put. */
+  height: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  padding: calc(18 * var(--u)) calc(16 * var(--u));
+  border-right: 1.5px solid #e6e1e1;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  padding: calc(18 * var(--u)) calc(15 * var(--u));
+  border-radius: calc(6 * var(--u));
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.item:hover {
+  background: rgba(133, 181, 202, 0.18);
+}
+
+.item:focus-visible {
+  outline: 2px solid #0a64d6;
+  outline-offset: 2px;
+}
+
+.selected,
+.selected:hover {
+  background: #85b5ca;
+}
+
+.itemTitle {
+  font-size: max(14px, calc(17 * var(--u)));
+  font-weight: 500;
+  color: var(--cs-heading);
+}
+
+.itemPreview {
+  font-size: max(12px, calc(14 * var(--u)));
+  color: var(--cs-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selected .itemTitle,
+.selected .itemPreview {
+  color: #ffffff;
+}
+
+.note {
+  padding: calc(26 * var(--u)) calc(26 * var(--u)) calc(30 * var(--u));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.note::-webkit-scrollbar {
+  display: none;
+}
+
+.title {
+  margin-bottom: calc(20 * var(--u));
+  font-family: var(--font-display);
+  font-size: max(18px, calc(22 * var(--u)));
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cs-heading);
+}
+
+.job + .job {
+  margin-top: calc(24 * var(--u));
+}
+
+.jobTitle {
+  margin: 0 0 calc(10 * var(--u));
+  font-size: max(14px, calc(17 * var(--u)));
+  font-weight: 500;
+  line-height: 1.35;
+  color: #3a89ad;
+}
+
+.points {
+  margin: 0;
+  padding-left: calc(24 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(7 * var(--u));
+}
+
+.points li,
+.paragraph {
+  font-size: max(13px, calc(16 * var(--u)));
+  line-height: 1.45;
+  color: #2b2b2b;
+}
+
+.points li::marker {
+  font-size: 0.8em;
+}
+
+.paragraph + .paragraph {
+  margin-top: calc(14 * var(--u));
+}
+
+/* Phones: the note list sits above the note, and both scroll together in the card. */
+@media (max-width: 640px) {
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .sidebar {
+    padding: 12px;
+    gap: 4px;
+    border-right: 0;
+  }
+
+  .item {
+    padding: 12px 14px;
+  }
+
+  .note {
+    padding: 18px 15px 28px;
+    overflow: visible;
+  }
+}

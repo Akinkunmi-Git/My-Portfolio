@@ -11,10 +11,10 @@
   /* Keeps the icon/dock layering inside the desktop, so windows always sit on top. */
   isolation: isolate;
   /*
-    The gradient itself is drawn by <Wallpaper />. iOS also uses this colour for the
-    Home Screen app's status bar, so it matches the wallpaper's top edge (#bbbbbb).
+    The wallpaper itself is drawn by <Wallpaper />. iOS also uses this colour for the
+    Home Screen app's status bar, which is white by choice.
   */
-  background: #bbbbbb;
+  background: #ffffff;
 }
 
 .icons {

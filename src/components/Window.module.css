@@ -193,6 +193,31 @@
   height: calc(14 * var(--u));
 }
 
+/* Small windows (e.g. About Me) size to their content, up to the usual height. */
+.compact {
+  height: var(--window-h, auto);
+  max-height: min(var(--window-max-h, 80vh), 100%);
+}
+
+/* Opens at a set spot (kept fully on screen) rather than centred. */
+.placed {
+  position: absolute;
+  left: min(var(--window-left), calc(100vw - var(--window-max-w) - 16px));
+  top: var(--window-top);
+}
+
+/* On phones every window fills the screen, compact and placed ones included. */
+@media (max-width: 640px) {
+  .compact {
+    height: 100%;
+    max-height: none;
+  }
+
+  .placed {
+    position: static;
+  }
+}
+
 /* Windows behind the front one: grey controls, as on macOS. */
 .inactive .light {
   background: #d0d0d0;
@@ -202,4 +227,55 @@
 .zooms {
   transform-origin: 0 0;
   animation: none;
+}
+
+.mobileClose {
+  display: none;
+}
+
+/*
+  Phones: small windows (About Me, Notes) float as a rounded card between the
+  top of the screen and the dock, with only a close button in the header.
+*/
+@media (max-width: 640px) {
+  .compact {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    top: calc(env(safe-area-inset-top) + 16vh);
+    bottom: calc(env(safe-area-inset-bottom) + 100px);
+    width: auto;
+    height: auto;
+    max-height: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+  }
+
+  .compact .mobileHeader {
+    justify-content: flex-end;
+    padding: 12px;
+    border-bottom: 1px solid #ececec;
+    background: #ffffff;
+  }
+
+  .compact .back,
+  .compact .mobileTitle {
+    display: none;
+  }
+
+  .compact .mobileClose {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #e6e6e6;
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .compact .mobileClose:focus-visible {
+    outline: 2px solid #0a64d6;
+    outline-offset: 2px;
+  }
 }

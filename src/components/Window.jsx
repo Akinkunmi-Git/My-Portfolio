@@ -15,7 +15,9 @@ function iconTransform(windowEl, iconEl) {
 // Each window opened while others are showing steps this far down and to the right.
 const CASCADE_STEP = 28
 
-export default function Window({ title, origin, cascade = 0, zIndex, active, onFocus, onClose, children }) {
+// `width` (design px) gives a narrower window that is only as tall as its content; `showTitle` hides the title-bar text.
+// `position` ({ left, top }) opens the window at a set spot instead of centred.
+export default function Window({ title, width, minWidth = 0, height, maxHeight, position, showTitle = true, origin, cascade = 0, zIndex, active, onFocus, onClose, children }) {
   const ref = useRef(null)
   const closing = useRef(false)
   const titleId = useId()
@@ -94,8 +96,15 @@ export default function Window({ title, origin, cascade = 0, zIndex, active, onF
     <div className={styles.layer} style={{ zIndex }} data-window-layer>
       <section
         ref={ref}
-        className={`${styles.window} ${zooms ? styles.zooms : ''} ${active ? '' : styles.inactive}`}
-        style={{ translate: `${start}px ${start}px` }}
+        className={`${styles.window} ${width ? styles.compact : ''} ${position ? styles.placed : ''} ${zooms ? styles.zooms : ''} ${active ? '' : styles.inactive}`}
+        style={{
+          translate: `${start}px ${start}px`,
+          // `minWidth` (px) keeps small windows wide enough on smaller laptops.
+          ...(width && { '--window-max-w': `max(calc(${width} * var(--u)), ${minWidth}px)` }),
+          ...(maxHeight && { '--window-max-h': maxHeight }),
+          ...(height && { '--window-h': height }),
+          ...(position && { '--window-left': position.left, '--window-top': position.top }),
+        }}
         role="dialog"
         aria-modal="false"
         aria-labelledby={titleId}
@@ -116,7 +125,7 @@ export default function Window({ title, origin, cascade = 0, zIndex, active, onF
             <span className={`${styles.light} ${styles.yellow}`} aria-hidden="true" />
             <span className={`${styles.light} ${styles.green}`} aria-hidden="true" />
           </div>
-          <p id={titleId} className={styles.title}>{title}</p>
+          <p id={titleId} className={styles.title} style={showTitle ? undefined : { visibility: 'hidden' }}>{title}</p>
           <button type="button" className={styles.close} onClick={close} aria-label="Close window">
             <svg viewBox="0 0 14 14" className={styles.closeIcon} aria-hidden="true">
               <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
@@ -130,6 +139,12 @@ export default function Window({ title, origin, cascade = 0, zIndex, active, onF
             </svg>
           </button>
           <p className={styles.mobileTitle} aria-hidden="true">{title}</p>
+          {/* Small windows on phones float as cards with just a close button. */}
+          <button type="button" className={styles.mobileClose} onClick={close} aria-label="Close window">
+            <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </button>
         </header>
         <div className={styles.content}>{children}</div>
       </section>
