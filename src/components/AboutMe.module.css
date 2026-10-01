@@ -139,4 +139,18 @@
     width: 52px;
   }
 
+
+  /* Comfortable reading size on phones. */
+  .body {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .label {
+    font-size: 13px;
+  }
+
+  .heading {
+    font-size: 19px;
+  }
 }

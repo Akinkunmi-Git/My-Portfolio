@@ -150,4 +150,19 @@
     padding: 18px 15px 28px;
     overflow: visible;
   }
+
+  /* Comfortable reading size on phones. */
+  .points li,
+  .paragraph {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .itemPreview {
+    font-size: 13px;
+  }
+
+  .jobTitle {
+    font-size: 16px;
+  }
 }

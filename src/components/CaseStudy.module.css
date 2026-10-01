@@ -185,8 +185,8 @@
   }
 
   .metaLabel {
-    font-size: 12px;
-    line-height: 14.5px;
+    font-size: 13px;
+    line-height: 16px;
   }
 
   .metaValue {
@@ -195,18 +195,19 @@
   }
 
   .small {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .heading {
-    font-size: 18px;
-    line-height: 22px;
+    font-size: 19px;
+    line-height: 24px;
     margin-bottom: 9px;
   }
 
+  /* 15px with roomier lines reads comfortably on phones. */
   .body {
-    font-size: 13px;
-    line-height: 17px;
+    font-size: 15px;
+    line-height: 1.55;
   }
 
   .hero {

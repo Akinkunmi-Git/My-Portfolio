@@ -6,6 +6,7 @@ import { instapass } from './case-studies/instapass.js'
 import { bellezaWorld } from './case-studies/belleza-world.js'
 import { breadcrumbz } from './case-studies/breadcrumbz.js'
 import { therightwayFoundation } from './case-studies/therightway-foundation.js'
+import { kruzinConnect } from './case-studies/kruzin-connect.js'
 
 /*
   Desktop icon positions come from the 1728 × 857 homepage frame.
@@ -22,7 +23,7 @@ export const projects = [
   { id: 'tappplay-landing-page', title: 'Tapplay Landing Page', label: 'Tapplay\nLanding page', x: 582, y: 342.5, caseStudy: tapplayLandingPage },
   { id: 'instapass', title: 'InstaPass', label: 'InstaPass', x: 845.5, y: 380.5, caseStudy: instapass },
   { id: 'tappplay', title: 'Tapplay', label: 'Tapplay', x: 1064, y: 460, caseStudy: tapplay },
-  { id: 'kruzin-connect', title: 'Kruzin Connect', label: 'Kruzin Connect', x: 471.5, y: 524 },
+  { id: 'kruzin-connect', title: 'Kruzin Connect', label: 'Kruzin Connect', x: 471.5, y: 524, caseStudy: kruzinConnect },
   { id: 'breadcrumbz', title: 'Breadcrumbz', label: 'Breadcrumbz', x: 862, y: 552.5, caseStudy: breadcrumbz },
 ].map((project) => ({
   ...project,
