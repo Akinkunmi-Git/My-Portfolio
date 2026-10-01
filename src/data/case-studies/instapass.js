@@ -1,10 +1,6 @@
 import { imageSet } from './images.js'
 
-/*
-  Copy and layout are transcribed from the InstaPass case-study design.
-  NOTE: the design's Solution text describes a travel app (Breadcrumbz), not InstaPass —
-  replace it once the correct InstaPass copy is available.
-*/
+// Copy and layout are transcribed from the InstaPass case-study design.
 const img = imageSet('instapass', {
   hero: [2400, 1728],
   problem: [2400, 2067],
@@ -36,7 +32,7 @@ export const instapass = {
         },
         {
           heading: 'Solution',
-          body: 'I designed a simple travel experience that helps users discover places through real travelers. Users can explore breadcrumbz, view places, photos, and tips, and use them to plan their trips. The experience makes travel discovery personal, visual, and easy to use.',
+          body: 'I designed a simple event discovery experience that helps users find and book tickets for concerts, sports, festivals, comedy, and theater. Users can explore events, browse categories, view event details, and quickly buy or save tickets. The experience makes discovering and booking events clear, fast, and easy to navigate.',
           images: [img('solution', 'InstaPass mobile event listing')],
         },
       ],
