@@ -62,19 +62,6 @@ export default function AboutMe() {
         <p className={styles.body}>{expertise.join(' · ')}</p>
       </section>
 
-      <section>
-        <h3 className={styles.heading}>Location</h3>
-        {/* OpenStreetMap embed (no API key needed), centred on Lagos with a pin. */}
-        <iframe
-          className={styles.map}
-          title="Map showing Lagos, Nigeria"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=3.22%2C6.40%2C3.58%2C6.66&layer=mapnik&marker=6.5244%2C3.3792"
-          loading="lazy"
-          referrerPolicy="no-referrer"
-        />
-        <p className={styles.place}>Lagos, Nigeria</p>
-      </section>
-
       <a className={styles.contact} href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Contact me on WhatsApp (opens in a new tab)">
         Contact me
       </a>

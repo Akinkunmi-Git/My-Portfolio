@@ -94,7 +94,13 @@ const about = [
 
 const notes = [
   { id: 'experience', title: 'Experience', preview: 'My professional journey.' },
-  { id: 'about', title: 'About', preview: 'I’m Akinkunmi , a produ....' },
+  {
+    id: 'about',
+    title: 'About',
+    preview: 'I’m Akinkunmi , a produ....',
+    // Phones have room for more, so show a longer preview there.
+    mobilePreview: 'I’m Akinkunmi, a Product Designer focused on creating digital experiences that are simple, useful, and easy to navigate.',
+  },
 ]
 
 export default function Notes() {
@@ -112,7 +118,10 @@ export default function Notes() {
             onClick={() => setCurrent(note.id)}
           >
             <span className={styles.itemTitle}>{note.title}</span>
-            <span className={styles.itemPreview}>{note.preview}</span>
+            <span className={`${styles.itemPreview} ${note.mobilePreview ? styles.desktopOnly : ''}`}>{note.preview}</span>
+            {note.mobilePreview && (
+              <span className={`${styles.itemPreview} ${styles.mobileOnly}`}>{note.mobilePreview}</span>
+            )}
           </button>
         ))}
       </nav>

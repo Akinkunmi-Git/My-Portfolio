@@ -52,6 +52,10 @@
   text-overflow: ellipsis;
 }
 
+.mobileOnly {
+  display: none;
+}
+
 .selected .itemTitle,
 .selected .itemPreview {
   color: #ffffff;
@@ -127,6 +131,19 @@
 
   .item {
     padding: 12px 14px;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  /* Up to two lines of preview on phones. */
+  .mobileOnly {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    line-height: 1.4;
   }
 
   .note {
