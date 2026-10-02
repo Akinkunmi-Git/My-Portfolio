@@ -14,7 +14,8 @@
   display: flex;
   flex-direction: column;
   width: min(var(--window-max-w), 100%);
-  height: min(80vh, 100%);
+  /* ~69% of the screen wide (--window-max-w) and ~70% tall, like the reference. */
+  height: min(70vh, 100%);
   overflow: hidden;
   border-radius: var(--window-radius);
   background: var(--window-bg);

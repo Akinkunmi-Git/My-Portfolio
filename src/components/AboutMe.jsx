@@ -36,7 +36,8 @@ export default function AboutMe() {
           height="992"
           alt="Portrait of Akinkunmi Victor"
         />
-        <dl className={styles.details}>
+        {/* Contact details stay selectable and copyable for recruiters. */}
+        <dl className={styles.details} data-copyable>
           {details.map((item) => (
             <div key={item.label} className={styles.row}>
               <dt className={styles.label}>{item.label}</dt>
