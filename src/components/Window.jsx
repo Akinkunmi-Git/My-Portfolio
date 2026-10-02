@@ -58,8 +58,11 @@ export default function Window({ closeRequest, title, width, minWidth = 0, heigh
     animation.onfinish = onClose
   }
 
+  // Only react to close requests made after this window opened — a count left over
+  // from an earlier visit would otherwise close a freshly reopened window at once.
+  const initialCloseRequest = useRef(closeRequest)
   useEffect(() => {
-    if (closeRequest) close()
+    if (closeRequest !== initialCloseRequest.current) close()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [closeRequest])
 
