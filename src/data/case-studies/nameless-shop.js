@@ -25,7 +25,7 @@ export const namelessShop = {
   heading: 'NamelessShop',
   meta: [
     { label: 'Platform', value: 'E-commerce' },
-    { label: 'Year', value: '2026' },
+    { label: 'Year', value: '2024' },
     { label: 'Tool', value: 'Figma' },
     { label: 'Duration', value: '6 Weeks' },
   ],

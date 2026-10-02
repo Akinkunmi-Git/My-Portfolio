@@ -18,9 +18,9 @@ export const therightwayFoundation = {
   heading: 'The Rightway Foundation',
   meta: [
     { label: 'Platform', value: 'NGO' },
-    { label: 'Year', value: '2026' },
+    { label: 'Year', value: '2025' },
     { label: 'Tool', value: 'Figma and Wordpress' },
-    { label: 'Duration', value: '4 Weeks' },
+    { label: 'Duration', value: '3 Weeks' },
   ],
   hero: img('hero', 'The RightWay Foundation homepage on a laptop and phone'),
   sections: [

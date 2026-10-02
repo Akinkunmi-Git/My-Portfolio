@@ -75,7 +75,7 @@ const experience = [
   {
     role: 'Product Designer & WordPress Developer',
     company: 'Kruzin Connect',
-    year: '2024',
+    year: '2023',
     points: [
       'Led the product experience for a ride-hailing and mobility platform across web and mobile, focused on safe and accessible transport.',
       'Defined booking, live tracking, in-app payments, and safety flows, while developing the marketing website in WordPress.',

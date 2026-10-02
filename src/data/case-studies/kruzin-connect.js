@@ -12,7 +12,7 @@ export const kruzinConnect = {
   heading: 'Kruzin Connect',
   meta: [
     { label: 'Platform', value: 'Mobility' },
-    { label: 'Year', value: '2026' },
+    { label: 'Year', value: '2023' },
     { label: 'Tool', value: 'Figma and Wordpress' },
     { label: 'Duration', value: '2 Weeks' },
   ],

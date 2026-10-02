@@ -11,7 +11,7 @@ export const tapplayLandingPage = {
   heading: 'Tapplay Landing Page',
   meta: [
     { label: 'Platform', value: 'Music App' },
-    { label: 'Year', value: '2024' },
+    { label: 'Year', value: '2025' },
     { label: 'Tool', value: 'Figma' },
     { label: 'Duration', value: '2 Days' },
   ],

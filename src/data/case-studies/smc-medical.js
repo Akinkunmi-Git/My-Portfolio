@@ -16,7 +16,7 @@ const img = imageSet('smc-medical', {
 export const smcMedical = {
   meta: [
     { label: 'Platform', value: 'B2B / Healthcare' },
-    { label: 'Year', value: '2026' },
+    { label: 'Year', value: '2025' },
     { label: 'Tool', value: 'Figma and Wordpress' },
     { label: 'Duration', value: '2 Weeks' },
   ],
