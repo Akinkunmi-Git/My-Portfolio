@@ -38,6 +38,8 @@ export default function Wallpaper() {
       <div className={`${styles.blob} ${styles.highlight}`} />
       <div className={`${styles.blob} ${styles.shade}`} />
       <div className={`${styles.blob} ${styles.sheen}`} />
+      {/* Portrait backdrop is switched off for now; to restore it, add back:
+          <img className={styles.portrait} src="/assets/desktop/portrait-bg.webp" alt="" draggable="false" /> */}
       <div className={styles.glow} />
       <div className={styles.grain} />
     </div>

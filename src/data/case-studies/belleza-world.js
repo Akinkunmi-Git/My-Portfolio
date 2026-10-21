@@ -21,6 +21,7 @@ export const bellezaWorld = {
     { label: 'Year', value: '2026' },
     { label: 'Tool', value: 'Figma and Claude Code' },
     { label: 'Duration', value: '3 Weeks' },
+    { label: 'Website', value: 'bellezaworld.com', href: 'https://www.bellezaworld.com/', size: 'small' },
   ],
   hero: img('hero', 'Belleza Detty December site on a laptop and phone'),
   sections: [

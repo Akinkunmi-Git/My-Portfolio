@@ -15,6 +15,7 @@ export const kruzinConnect = {
     { label: 'Year', value: '2023' },
     { label: 'Tool', value: 'Figma and Wordpress' },
     { label: 'Duration', value: '2 Weeks' },
+    { label: 'Website', value: 'kruzinconnect.com', href: 'https://kruzinconnect.com/', size: 'small' },
   ],
   hero: img('hero', 'Kruzin Connect website on a laptop and booking screen on a phone'),
   sections: [

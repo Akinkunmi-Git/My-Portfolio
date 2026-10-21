@@ -51,6 +51,27 @@
   transform: translate(calc((var(--mx) - 0.5) * 50px), calc((var(--my) - 0.5) * 35px)) rotate(-28deg);
 }
 
+/*
+  Black-and-white portrait standing in the middle of the backdrop, fading into the grey
+  at its edges. It shifts slightly with the mouse, behind the grain and glow.
+*/
+.portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 95%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  /* Softened so it sits back in the backdrop; the cut-out keeps the cap and head outline whole. */
+  opacity: 0.75;
+  /* Fade only the bottom into the backdrop. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  transform: translate(calc(-50% + (var(--mx) - 0.5) * -14px), calc((var(--my) - 0.5) * -8px));
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 /* Glow that follows the cursor while the mouse is over the page. */
 .glow {
   position: absolute;
@@ -76,7 +97,7 @@
   pointer-events: none;
   opacity: 1;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.7' intercept='-0.35'/%3E%3CfeFuncG type='linear' slope='1.7' intercept='-0.35'/%3E%3CfeFuncB type='linear' slope='1.7' intercept='-0.35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {

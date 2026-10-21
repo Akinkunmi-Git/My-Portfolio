@@ -21,6 +21,7 @@ export const therightwayFoundation = {
     { label: 'Year', value: '2025' },
     { label: 'Tool', value: 'Figma and Wordpress' },
     { label: 'Duration', value: '3 Weeks' },
+    { label: 'Website', value: 'therightwayfoundation.org', href: 'https://therightwayfoundation.org/', size: 'small' },
   ],
   hero: img('hero', 'The RightWay Foundation homepage on a laptop and phone'),
   sections: [

@@ -28,6 +28,7 @@ export const namelessShop = {
     { label: 'Year', value: '2024' },
     { label: 'Tool', value: 'Figma' },
     { label: 'Duration', value: '6 Weeks' },
+    { label: 'Website', value: 'namelessshop.biz', href: 'https://namelessshop.biz/', size: 'small' },
   ],
   hero: img('hero', 'NamelessShop homepage on a laptop and phone'),
   sections: [

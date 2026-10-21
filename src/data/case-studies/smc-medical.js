@@ -19,6 +19,7 @@ export const smcMedical = {
     { label: 'Year', value: '2025' },
     { label: 'Tool', value: 'Figma and Wordpress' },
     { label: 'Duration', value: '2 Weeks' },
+    { label: 'Website', value: 'selectedmedicalconsultants.com', href: 'https://selectedmedicalconsultants.com/', size: 'xsmall' },
   ],
   hero: img('hero', 'SMC Medical Consultants homepage shown on a laptop'),
   sections: [

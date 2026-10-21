@@ -57,7 +57,7 @@
   min-width: 0;
   font-size: max(13px, calc(16 * var(--u)));
   color: var(--cs-body);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .value a {
@@ -87,6 +87,11 @@
   font-size: max(13px, calc(17 * var(--u)));
   line-height: 1.5;
   color: #333333;
+}
+
+/* Space between the intro paragraphs. */
+.body + .body {
+  margin-top: calc(12 * var(--u));
 }
 
 .contact {
@@ -121,18 +126,30 @@
     font-size: 22px;
   }
 
-  /* Portrait stays beside the details, as in the mobile design. */
+  /* Portrait above the details, so the role and email fit on one line. */
   .profile {
-    gap: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .portrait {
-    width: 100px;
+    width: 110px;
   }
 
+  .details {
+    width: 100%;
+  }
+
+  /* Label above value, so the email has the full width and never breaks. */
   .row {
-    gap: 10px;
-    padding: 8px 0 6px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 0 6px;
+  }
+
+  .value {
+    font-size: 13px;
   }
 
   .label {

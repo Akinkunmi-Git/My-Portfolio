@@ -51,10 +51,19 @@ export default function AboutMe() {
 
       <section className={styles.card}>
         <p className={styles.body}>
-          I’m Akinkunmi, a Product Designer and Front-End Developer based in Nigeria. I design and build digital
-          experiences across e-commerce, healthcare, travel, entertainment, and nonprofit. My approach combines
-          thoughtful UI/UX with hands-on development using Figma, WordPress, HTML/CSS, and Claude Code—taking ideas
-          from concept to working product.
+          I’m a Product Designer with 3+ years of experience creating intuitive, visually refined digital experiences
+          across web and mobile. My work spans product design, UI/UX design, and web design, transforming ideas into
+          functional, user-centered solutions that balance usability, aesthetics, and business goals.
+        </p>
+        <p className={styles.body}>
+          From user research and journey mapping to wireframing, high-fidelity interfaces, prototyping, and design
+          systems, I approach each project with a focus on clarity and purpose. I also build responsive websites with
+          WordPress and use tools like Figma, HTML, CSS, and Claude Code to bring designs to life.
+        </p>
+        <p className={styles.body}>
+          I believe great design goes beyond appearance. It’s about solving real problems, simplifying complex
+          interactions, and creating meaningful experiences for the people who use them. I’m passionate about
+          collaborating with teams to turn ambitious ideas into thoughtful digital products.
         </p>
       </section>
 
