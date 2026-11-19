@@ -1,6 +1,6 @@
 import { imageSet } from './images.js'
 
-// Copy is transcribed from the Tapplay case-study design.
+// Card layout, with a short subtitle and challenge / how I worked / outcome sections.
 const img = imageSet('tapplay', {
   hero: [1350, 858],
   problem: [2132, 1504],
@@ -15,7 +15,9 @@ const img = imageSet('tapplay', {
 })
 
 export const tapplay = {
-  heading: 'Tapplay Mobile App',
+  heading: 'TapPlay Mobile App',
+  subtitle: 'One tap from merch to an artist’s world.',
+  role: 'Product Designer',
   meta: [
     { label: 'Platform', value: 'Music App' },
     { label: 'Year', value: '2025' },
@@ -25,44 +27,36 @@ export const tapplay = {
   hero: img('hero', 'Five TapPlay app screens shown on phones'),
   sections: [
     {
-      body: [
-        'TapPlay is a digital platform that helps fans connect with artists more easily. Using NFC, fans can tap or scan to access an artist’s profile and explore their music, videos, merchandise, and more.',
-        'The experience makes it easier for fans to discover and engage with an artist in one place. From tapping to discovering music and shopping for merchandise, every step is designed to be simple, fast, and easy to use.',
-      ],
+      body: 'TapPlay connects fans with artists through NFC. Fans tap or scan to open an artist’s profile, then explore their music, videos and merchandise in one place.',
     },
     {
-      // Problem and Solution sit side by side.
+      // The challenge and How I worked sit side by side.
       columns: [
         {
-          heading: 'Problem',
-          body: 'Fans often use different platforms to discover an artist, listen to their music, view merchandise, and explore their content. This makes the experience less direct and harder to navigate.',
+          heading: 'The challenge',
+          body: 'Fans use different platforms to discover an artist, listen to their music, view merchandise and follow their content, which makes the experience scattered and harder to navigate.',
           images: [img('problem', 'Artist selection, now-playing and artist-picker screens')],
         },
         {
-          heading: 'Solution',
-          body: 'TapPlay brings everything into one simple experience. Fans can tap or scan to access an artist’s profile, discover their music, explore merchandise, and interact with their content in one place.',
+          heading: 'How I worked',
+          body: 'I designed the full fan experience, from the user journey to high-fidelity designs and a prototype. A single tap or scan takes fans straight to an artist’s profile, where music, videos and merch live together.',
           images: [img('solution', 'Ready-to-scan screen next to TapPlay preferences')],
         },
       ],
     },
     {
-      heading: 'My Role',
-      body: 'I designed the complete fan experience for TapPlay, from mapping the user journey to creating the final high-fidelity designs and prototype. The focus was on making it simple and intuitive for fans to discover artists, explore music and merchandise, and interact with content through a tap or scan.',
+      heading: 'Outcome',
+      body: 'Discovering an artist, listening, watching and shopping now happen in one app, starting with a single tap. Each step is short, so fans reach the content they came for quickly.',
     },
     {
-      heading: 'User Flow',
-      body: 'The TapPlay fan journey starts with a simple tap or scan. Fans are taken directly to an artist’s profile, where they can explore their music, watch videos, browse merchandise, and discover more content. The flow is designed to make moving from discovering an artist to engaging with their work quick, simple, and seamless.',
-      images: [img('user-flow', 'User flow: tap, scan, artist profile, merch, play song')],
-    },
-    {
-      heading: 'Fan Experience',
-      body: 'Key screens from the TapPlay fan experience, showing the journey from tapping or scanning to discovering an artist, exploring their content, and shopping for merchandise.',
-      // A nested array is a row of images shown side by side.
+      heading: 'Key screens',
+      body: 'The user flow, followed by onboarding, home, artist profiles, merch, podcasts, profile and library.',
+      // Multi-phone images run full width so the screens are readable; the two
+      // close-up shots (fan-5, fan-6) sit side by side (a nested array) so they are not oversized.
       images: [
-        [
-          img('fan-1', 'Onboarding: choose a role, create an account, log in'),
-          img('fan-2', 'Choose favourite artists, home feed and artist list'),
-        ],
+        img('user-flow', 'User flow: tap, scan, artist profile, merch, play song'),
+        img('fan-1', 'Onboarding: choose a role, create an account, log in'),
+        img('fan-2', 'Choose favourite artists, home feed and artist list'),
         img('fan-3', 'Artist profile, album, now playing, trending merch and merch detail'),
         img('fan-4', 'Podcast pages, episode player, search and video feed'),
         [
@@ -72,8 +66,8 @@ export const tapplay = {
       ],
     },
     {
-      heading: 'Reflection',
-      body: 'Working on TapPlay taught me to focus on the full user journey, not just individual screens. The goal was to make the tap-and-scan experience simple while giving fans quick access to music, content, and merchandise. It also helped me simplify the flow and make each interaction clear and purposeful.',
+      heading: 'Key takeaways',
+      body: 'A new interaction like tap-to-unlock works best when everything after it feels familiar and simple. Designing the full journey, not individual screens, kept each interaction clear and purposeful.',
     },
   ],
 }

@@ -51,19 +51,20 @@ export default function AboutMe() {
 
       <section className={styles.card}>
         <p className={styles.body}>
-          I’m a Product Designer with 3+ years of experience creating intuitive, visually refined digital experiences
-          across web and mobile. My work spans product design, UI/UX design, and web design, transforming ideas into
-          functional, user-centered solutions that balance usability, aesthetics, and business goals.
+          I’m a Product Designer with over three years of experience designing clear, intuitive digital products
+          for web and mobile. My work spans product design, UI/UX design and web design, turning ideas into
+          user-centered solutions that balance usability, visual quality and business goals.
         </p>
         <p className={styles.body}>
-          From user research and journey mapping to wireframing, high-fidelity interfaces, prototyping, and design
-          systems, I approach each project with a focus on clarity and purpose. I also build responsive websites with
-          WordPress and use tools like Figma, HTML, CSS, and Claude Code to bring designs to life.
+          I work across the full design process, from user research and journey mapping to wireframes,
+          high-fidelity interfaces, prototypes and design systems, with a focus on clarity and purpose in every
+          project. I also build responsive websites in WordPress and use Figma, HTML, CSS and Claude Code to take
+          designs from concept to a working product.
         </p>
         <p className={styles.body}>
-          I believe great design goes beyond appearance. It’s about solving real problems, simplifying complex
-          interactions, and creating meaningful experiences for the people who use them. I’m passionate about
-          collaborating with teams to turn ambitious ideas into thoughtful digital products.
+          I believe good design goes beyond appearance. It should solve real problems, simplify complex
+          interactions and create meaningful experiences for the people who use it. I enjoy collaborating with
+          teams to turn ambitious ideas into thoughtful, well-crafted digital products.
         </p>
       </section>
 

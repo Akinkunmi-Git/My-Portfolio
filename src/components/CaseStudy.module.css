@@ -61,13 +61,59 @@
   font-size: calc(16 * var(--u));
 }
 
-.metaValue a {
-  color: inherit;
+/* The live-site fact: a white card like the others, with a round arrow button. */
+.siteCard {
+  position: relative;
+  transition: box-shadow 160ms ease;
+}
+
+.siteCard:hover {
+  box-shadow: 0 0 0 1px #d4d4d4, 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.siteArrow {
+  position: absolute;
+  top: 50%;
+  right: calc(16 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 50%;
+  background: #85b5ca;
+  color: #ffffff;
+  transform: translateY(-50%);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.siteCard:hover .siteArrow {
+  background: #6fa3ba;
+  transform: translateY(-50%) translate(2px, -2px);
+}
+
+.siteLink {
+  padding-right: calc(40 * var(--u));
+  color: var(--cs-heading);
   text-decoration: none;
 }
 
-.metaValue a:hover {
-  text-decoration: underline;
+/* Stretch the link over the whole card so any part of it is clickable. */
+.siteLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.siteCard:focus-within {
+  outline: 2px solid #0a64d6;
+  outline-offset: 2px;
+}
+
+.siteLink:focus-visible {
+  outline: none;
 }
 
 .hero,
@@ -122,7 +168,17 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--cs-gap);
-  align-items: start;
+}
+
+/* Paired images share one height (the taller's), cropped from the top, so rows stay even. */
+.imageRow picture {
+  height: 100%;
+}
+
+.imageRow .image {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .images {
@@ -131,6 +187,42 @@
   gap: var(--cs-gap);
   margin-top: var(--cs-gap);
 }
+
+/* One-line description under the title (reference-style project intro). */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  margin-top: calc(-12 * var(--u));
+  text-align: center;
+}
+
+.subtitle {
+  max-width: 62ch;
+  margin: 0;
+  font-size: max(14px, calc(18 * var(--u)));
+  line-height: 1.5;
+  color: var(--cs-body);
+}
+
+/* "Role  Product Designer & Developer" — a small pill-style label, then the role. */
+.role {
+  margin: 0;
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: 1.4;
+  color: var(--cs-heading);
+}
+
+.roleLabel {
+  display: inline-block;
+  margin-right: calc(6 * var(--u));
+  padding: calc(2 * var(--u)) calc(9 * var(--u));
+  border-radius: 999px;
+  background: var(--cs-card-bg);
+  color: var(--cs-body);
+}
+
 
 @media (max-width: 899px) {
   .columns,
@@ -149,7 +241,7 @@
 
   /*
     Two cards per row, but a card is never narrower than its value:
-    a long one (a web address, "Figma and Wordpress") simply takes a full row.
+    a long one (a web address, "Figma and WordPress") simply takes a full row.
   */
   .meta {
     display: flex;
@@ -231,5 +323,15 @@
   .images {
     gap: 22px;
     margin-top: 30px;
+  }
+
+  .intro {
+    align-items: flex-start;
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 15px;
   }
 }

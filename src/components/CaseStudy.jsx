@@ -1,24 +1,53 @@
 import styles from './CaseStudy.module.css'
 
-// `heading` overrides the page title when it differs from the window title.
-export default function CaseStudy({ title, heading = title, meta, hero, sections }) {
+// `heading` overrides the page title when it differs from the window title;
+// `subtitle` adds a one-line description under the title, and `role` says what I did on the project.
+export default function CaseStudy({ title, heading = title, subtitle, role, meta, hero, sections }) {
   return (
     <article className={styles.caseStudy}>
       <h2 className={styles.title}>{heading}</h2>
+      {(subtitle || role) && (
+        <div className={styles.intro}>
+          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+          {role && (
+            <p className={styles.role}>
+              <span className={styles.roleLabel}>Role</span> {role}
+            </p>
+          )}
+        </div>
+      )}
 
       <dl className={styles.meta}>
-        {meta.map((item, i) => (
-          <div key={i} className={styles.metaCard}>
-            <dt className={styles.metaLabel}>{item.label}</dt>
-            <dd className={`${styles.metaValue} ${item.size ? styles[item.size] : ''}`}>
-              {item.href ? (
-                <a href={item.href} target="_blank" rel="noopener noreferrer">{item.value}</a>
-              ) : (
-                item.value
-              )}
-            </dd>
-          </div>
-        ))}
+        {meta.map((item, i) =>
+          // A linked fact (the live site) is a whole-card button.
+          item.href ? (
+            <div key={i} className={`${styles.metaCard} ${styles.siteCard}`}>
+              <dt className={styles.metaLabel}>{item.label}</dt>
+              <dd className={styles.metaValue}>
+                <a
+                  className={styles.siteLink}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={item.value}
+                  aria-label={`Visit ${item.value} (opens in a new tab)`}
+                >
+                  Visit live site
+                  <span className={styles.siteArrow} aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="12" height="12">
+                      <path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </a>
+              </dd>
+            </div>
+          ) : (
+            <div key={i} className={styles.metaCard}>
+              <dt className={styles.metaLabel}>{item.label}</dt>
+              <dd className={`${styles.metaValue} ${item.size ? styles[item.size] : ''}`}>{item.value}</dd>
+            </div>
+          ),
+        )}
       </dl>
 
       <Media image={hero} className={styles.hero} eager />
