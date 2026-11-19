@@ -223,6 +223,11 @@
   color: var(--cs-body);
 }
 
+/* The phone-only Role card (desktop shows the role line under the subtitle instead). */
+.roleCard {
+  display: none;
+}
+
 
 @media (max-width: 899px) {
   .columns,
@@ -325,13 +330,30 @@
     margin-top: 30px;
   }
 
+  /* Right-aligned on the same edge as the project name in the header. */
   .intro {
-    align-items: flex-start;
-    margin-top: 0;
-    text-align: left;
+    align-items: flex-end;
+    /* Sits close under the header, as a subtext rather than a heading. */
+    margin: 0;
+    text-align: right;
   }
 
+  /* A quiet subtext under the project name in the header. */
   .subtitle {
-    font-size: 15px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--cs-body);
+    /* Full width, but never one word alone on the last line. */
+    text-wrap: pretty;
+  }
+
+  /* The role moves into the details as a full-width first card. */
+  .role {
+    display: none;
+  }
+
+  .roleCard {
+    display: flex;
+    flex-basis: 100%;
   }
 }

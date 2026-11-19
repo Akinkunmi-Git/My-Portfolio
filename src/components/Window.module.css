@@ -170,6 +170,11 @@
     margin-left: -2px;
   }
 
+  /* When the page opens with a subtext (case-study subtitle), it sits tight under the title. */
+  .window:has([data-subtext]) .mobileHeader {
+    padding-bottom: 4px;
+  }
+
   .mobileTitle {
     flex: 1;
     min-width: 0;

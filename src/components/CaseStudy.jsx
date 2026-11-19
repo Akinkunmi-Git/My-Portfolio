@@ -7,7 +7,7 @@ export default function CaseStudy({ title, heading = title, subtitle, role, meta
     <article className={styles.caseStudy}>
       <h2 className={styles.title}>{heading}</h2>
       {(subtitle || role) && (
-        <div className={styles.intro}>
+        <div className={styles.intro} data-subtext>
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           {role && (
             <p className={styles.role}>
@@ -18,6 +18,13 @@ export default function CaseStudy({ title, heading = title, subtitle, role, meta
       )}
 
       <dl className={styles.meta}>
+        {/* Phones show the role as the first details card; desktop shows it under the subtitle. */}
+        {role && (
+          <div className={`${styles.metaCard} ${styles.roleCard}`}>
+            <dt className={styles.metaLabel}>Role</dt>
+            <dd className={styles.metaValue}>{role}</dd>
+          </div>
+        )}
         {meta.map((item, i) =>
           // A linked fact (the live site) is a whole-card button.
           item.href ? (

@@ -23,7 +23,7 @@ const img = imageSet('nameless-shop', {
 
 export const namelessShop = {
   heading: 'NamelessShop',
-  subtitle: 'Turning shoppers into co-owners of a fashion brand.',
+  subtitle: 'Turning shoppers into co‑owners of a fashion brand.',
   role: 'Product Designer & Developer',
   meta: [
     { label: 'Platform', value: 'E-commerce' },
