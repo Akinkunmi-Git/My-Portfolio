@@ -2,20 +2,17 @@ import { imageSet } from './images.js'
 
 // Card layout, with a short subtitle and challenge / how I worked / outcome sections.
 const img = imageSet('smc-medical', {
-  hero: [2400, 1421],
-  problem: [2400, 1421],
-  solution: [2400, 1421],
-  'design-approach': [2400, 4059],
-  'demo-divisions': [2400, 1972],
-  'demo-engagement-models': [2400, 1451],
-  'demo-service-lines': [2400, 1451],
-  'demo-how-it-works': [2400, 1168],
-  'demo-forms': [2400, 3210],
+  hero: [2400, 1350],
+  services: [2400, 1350],
+  'hybrid-model': [2400, 1350],
+  founder: [2400, 1350],
+  'request-forms': [2400, 1485],
+  'full-pages': [2400, 3713],
 })
 
 export const smcMedical = {
-  subtitle: 'Making complex healthcare services easy to choose.',
-  role: 'UI/UX Designer & WordPress Developer',
+  subtitle: 'Guiding healthcare providers from eligibility to reimbursement.',
+  role: 'UI/UX & Web Designer',
   meta: [
     { label: 'Platform', value: 'B2B / Healthcare' },
     { label: 'Year', value: '2025' },
@@ -23,44 +20,37 @@ export const smcMedical = {
     { label: 'Duration', value: '2 Weeks' },
     { label: 'Website', value: 'selectedmedicalconsultants.com', href: 'https://selectedmedicalconsultants.com/', size: 'xsmall' },
   ],
-  hero: img('hero', 'SMC Medical Consultants homepage shown on a laptop'),
+  hero: img('hero', 'SMC Medical Consultants homepage on a laptop, beside the project intro'),
   sections: [
     {
-      body: 'Selected Medical Consultants (SMC) helps medical providers manage insurance reimbursement and recover lost revenue, and runs care divisions for post-op recovery and adult residential care.',
+      body: 'Selected Medical Consultants (SMC) helps healthcare providers with insurance reimbursement and revenue recovery, and runs care divisions for post-op recovery and adult residential care. I designed the website in Figma and built it in WordPress: services, the founder story, a hybrid consulting model and detailed service request forms.',
     },
     {
       heading: 'The challenge',
-      body: 'SMC offers technical revenue-cycle work, from denials and appeals to coding, compliance and recovery, alongside its care divisions. Busy healthcare providers needed to find the right service quickly, trust the firm’s expertise, and know exactly how to get started.',
-      images: [img('problem', '“Our Commitment to Excellence” section shown on a laptop')],
+      body: 'SMC offers technical revenue-cycle work alongside two care divisions and a set of on-demand services. Busy providers needed to understand that range quickly, trust the people behind it, and request the right service without getting lost in long intake forms.',
+      images: [img('services', '“Divisions of Selected Medical Consultants” section in a browser')],
     },
     {
       heading: 'How I worked',
-      body: 'I designed the site in Figma and built it in WordPress. The homepage opens on one clear promise, “Guiding Healthcare Providers, From Eligibility to Reimbursement,” then breaks the offer down: each care division gets its own card, on-demand services sit beside the longer engagement models, and a short “How It Works” list explains the process. A single “Request Services” action repeats across the site, and a deep green and cream palette with real photos keeps it calm and human.',
-      images: [img('solution', '“On Demand Services” section shown on a laptop')],
+      body: 'I organised the site around how providers decide. Clear service divisions and on-demand offerings come first, a step-by-step section explains how SMC works alongside each provider, and a personal founder page builds trust with credentials and a clear story. The long intake forms for post-hip and residential care are broken into numbered sections with clear labels and spacing. A deep green palette and real photography keep it calm and human.',
+      images: [img('hybrid-model', 'The hybrid consulting model, explained step by step')],
     },
     {
       heading: 'Outcome',
-      body: 'SMC went from a dense list of services to clear paths to the right help. Providers can see what the firm does before they scroll, choose a single service or a full engagement, and request it in a few steps. Owning both design and build kept the live site true to the design.',
+      body: 'Providers can see what SMC does, understand how the partnership works and submit a service request in one place. The client approved the design after one round of revisions, and enquiry form submissions rose 12% after launch.',
     },
     {
       heading: 'Key screens',
-      body: 'The divisions, service lines, process and request forms, as they appear on the live site.',
+      body: 'The founder page, the two service request forms, and the home and About pages from top to bottom.',
       images: [
-        [
-          img('demo-divisions', '“Divisions of Selected Medical Consultants” section'),
-          img('demo-service-lines', '“Our Service Lines” section'),
-        ],
-        [
-          img('demo-how-it-works', '“How It Works” step list'),
-          img('demo-engagement-models', '“Engagement Models Built Around Your Needs” section'),
-        ],
-        img('demo-forms', 'Service request forms for Post-Op Care and Adult Residential Care'),
-        img('design-approach', 'SMC homepage and About page, top to bottom'),
+        img('founder', '“Meet the founder” page in a browser'),
+        img('request-forms', 'Post-hip care and adult residential care request forms'),
+        img('full-pages', 'SMC home and About pages, top to bottom'),
       ],
     },
     {
       heading: 'Key takeaways',
-      body: 'Complex services become easier to choose when they are grouped by what the visitor needs, not by how the business is organised. Owning both the design and the WordPress build kept the live site faithful to the design. On the next iteration, I would simplify the service-heavy sections further so each page leads with a single priority.',
+      body: 'Complex services become easier to choose when they are grouped by what the visitor needs, not by how the business is organised. Long forms feel shorter when they are split into numbered, clearly labelled sections. Owning both the design and the WordPress build kept the live site faithful to the design.',
     },
   ],
 }

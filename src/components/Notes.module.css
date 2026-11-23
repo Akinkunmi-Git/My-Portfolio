@@ -85,12 +85,46 @@
   margin-top: calc(24 * var(--u));
 }
 
-.jobTitle {
-  margin: 0 0 calc(10 * var(--u));
-  font-size: max(14px, calc(17 * var(--u)));
+/* Layout follows the CV: umbrella role, then "Company · Role · Dates" with a grey context line. */
+.groupTitle {
+  margin: 0 0 calc(4 * var(--u));
+  font-family: var(--font-display);
+  font-size: max(15px, calc(19 * var(--u)));
   font-weight: 500;
+  line-height: 1.3;
+  color: var(--cs-heading);
+}
+
+.groupContext {
+  margin: 0 0 calc(22 * var(--u));
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: 1.4;
+  color: #6b6b6b;
+}
+
+.jobTitle {
+  margin: 0 0 calc(3 * var(--u));
+  font-size: max(14px, calc(16 * var(--u)));
+  font-weight: 600;
   line-height: 1.35;
+  color: #1f1f1f;
+}
+
+.jobContext {
+  margin: 0 0 calc(10 * var(--u));
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: 1.4;
+  color: #6b6b6b;
+}
+
+.jobContext a {
   color: #3a89ad;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.points strong {
+  font-weight: 600;
 }
 
 .points {
@@ -165,4 +199,9 @@
   .jobTitle {
     font-size: 16px;
   }
+}
+
+/* Second heading inside the Experience note (Personal projects). */
+.subTitle {
+  margin-top: calc(36 * var(--u));
 }

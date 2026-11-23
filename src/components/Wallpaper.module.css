@@ -1,7 +1,4 @@
-/*
-  Studio-backdrop grey: lighter in the upper centre, falling off to darker edges
-  and bottom corners (vignette), with coarse film grain on top.
-*/
+/* Night-dune wallpaper. The dark blue fill shows while the image loads. */
 .wallpaper {
   --mx: 0.5;
   --my: 0.5;
@@ -9,78 +6,77 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background:
-    radial-gradient(120% 95% at 50% 30%, transparent 40%, rgba(30, 30, 30, 0.35) 100%),
-    radial-gradient(70% 60% at 50% 35%, #b2b2b2 0%, #a1a1a1 55%, #8e8e8e 100%);
+  background: #1d2436;
 }
 
-/* Soft light and shade. Each moves a different distance with the mouse to create depth. */
-.blob {
+/* Mouse parallax: the whole scene shifts a few pixels against the cursor. */
+.parallax {
+  position: absolute;
+  inset: -3%;
+  transform: translate(calc((var(--mx) - 0.5) * -24px), calc((var(--my) - 0.5) * -16px));
+  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+/* Very slow drift and zoom, like a long camera move across the dunes. */
+.scene,
+.scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene img {
+  object-fit: cover;
+  object-position: 55% 50%;
+  animation: drift 60s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.02) translate(0, 0);
+  }
+  to {
+    transform: scale(1.09) translate(-1.2%, -0.8%);
+  }
+}
+
+/* Soft twinkling stars in the upper sky. */
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stars span {
   position: absolute;
   border-radius: 50%;
-  pointer-events: none;
-  will-change: transform;
-  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: #fff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  opacity: 0.15;
+  animation: twinkle ease-in-out infinite;
 }
 
-.highlight {
-  width: 75vmax;
-  height: 60vmax;
-  right: -20vmax;
-  top: -25vmax;
-  background: radial-gradient(closest-side, rgba(205, 205, 205, 0.22), transparent);
-  transform: translate(calc((var(--mx) - 0.5) * 90px), calc((var(--my) - 0.5) * 70px));
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.85;
+  }
 }
 
-.shade {
-  width: 70vmax;
-  height: 55vmax;
-  left: -25vmax;
-  bottom: -25vmax;
-  background: radial-gradient(closest-side, rgba(140, 140, 140, 0.45), transparent);
-  transform: translate(calc((var(--mx) - 0.5) * -70px), calc((var(--my) - 0.5) * -50px));
-}
-
-/* A faint diagonal sheen, like light across brushed metal. */
-.sheen {
-  width: 110vmax;
-  height: 22vmax;
-  left: -15vmax;
-  top: 30%;
-  background: radial-gradient(closest-side, rgba(210, 210, 210, 0.2), transparent);
-  transform: translate(calc((var(--mx) - 0.5) * 50px), calc((var(--my) - 0.5) * 35px)) rotate(-28deg);
-}
-
-/*
-  Black-and-white portrait standing in the middle of the backdrop, fading into the grey
-  at its edges. It shifts slightly with the mouse, behind the grain and glow.
-*/
-.portrait {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  height: 95%;
-  width: auto;
-  max-width: none;
-  pointer-events: none;
-  /* Softened so it sits back in the backdrop; the cut-out keeps the cap and head outline whole. */
-  opacity: 0.75;
-  /* Fade only the bottom into the backdrop. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  transform: translate(calc(-50% + (var(--mx) - 0.5) * -14px), calc((var(--my) - 0.5) * -8px));
-  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* Glow that follows the cursor while the mouse is over the page. */
+/* Faint moonlit glow that follows the cursor. */
 .glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    40vmax circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),
-    rgba(255, 255, 255, 0.14),
+    38vmax circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),
+    rgba(190, 205, 255, 0.1),
     transparent 65%
   );
   transition: opacity 600ms ease;
@@ -90,18 +86,21 @@
   opacity: 1;
 }
 
-/* Film grain, generated as SVG noise so no image file is needed. */
-.grain {
+/* Darker edges keep icon labels readable at the corners. */
+.vignette {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 1;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.7' intercept='-0.35'/%3E%3CfeFuncG type='linear' slope='1.7' intercept='-0.35'/%3E%3CfeFuncB type='linear' slope='1.7' intercept='-0.35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(5, 8, 20, 0.45) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blob {
+  .parallax {
     transition: none;
+  }
+
+  .scene img,
+  .stars span {
+    animation: none;
   }
 }

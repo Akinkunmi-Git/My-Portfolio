@@ -2,59 +2,61 @@ import { imageSet } from './images.js'
 
 // Card layout, with a short subtitle and challenge / how I worked / outcome sections.
 const img = imageSet('instapass', {
-  hero: [2400, 1728],
-  problem: [2400, 2067],
-  solution: [2400, 2067],
-  'key-hero': [2400, 1326],
-  'key-categories': [2400, 2171],
-  'key-testimonials': [2400, 2067],
+  hero: [2400, 1350],
+  ticketing: [2400, 1350],
+  'ai-assistant': [2400, 1350],
+  'qr-codes': [2400, 1350],
+  'full-pages': [2400, 2623],
+  'pitch-deck': [2400, 1184],
+  'pitch-story': [2400, 1350],
+  'pitch-market': [2400, 1350],
 })
 
 export const instapass = {
   heading: 'InstaPass',
-  subtitle: 'Finding and booking live events in a few taps.',
-  role: 'UI/UX Designer',
+  subtitle: 'Tickets, events and QR engagement in one platform.',
+  role: 'Product Designer',
   meta: [
     { label: 'Platform', value: 'Events Marketplace' },
     { label: 'Year', value: '2024' },
     { label: 'Tool', value: 'Figma' },
     { label: 'Duration', value: '1 Week' },
   ],
-  hero: img('hero', 'InstaPass event page on a laptop'),
+  hero: img('hero', 'InstaPass landing page on a laptop, beside the project intro'),
   sections: [
     {
-      body: 'InstaPass is a web platform for discovering and buying tickets to sports, concerts, festivals, comedy and theater. A dark interface, bold red accents and strong typography reflect the energy of live entertainment.',
+      body: 'InstaPass helps fans discover and buy tickets to concerts, sports, festivals, comedy and theatre, with an AI assistant that recommends events and dynamic QR codes that brands use to drive engagement. I designed the web pages and the investor pitch deck.',
     },
     {
-      columns: [
-        {
-          heading: 'The challenge',
-          body: 'Ticket sites are often cluttered. Discovery is hard, the key details of what, where, when and how much get buried, and because buying tickets takes trust, the platform has to feel clear and reliable.',
-          images: [img('problem', 'InstaPass mobile event page held in a hand')],
-        },
-        {
-          heading: 'How I worked',
-          body: 'I handled the full UI/UX process, from research and user flows to wireframes, high-fidelity screens and prototypes. The experience is built on a clear category structure, simple navigation and event pages that lead with the essentials.',
-          images: [img('solution', 'InstaPass mobile event listing')],
-        },
-      ],
+      heading: 'The challenge',
+      body: 'Ticket sites are often cluttered: discovery is hard, and the key details of what, where, when and how much get buried. InstaPass also had to introduce two newer ideas, an AI that suggests events and QR codes for brands, without making the product feel complicated.',
+      images: [img('ticketing', 'Ticket marketplace and InstaPass AI events page in browsers')],
+    },
+    {
+      heading: 'How I worked',
+      body: 'I defined the information architecture, user flows, wireframes and high-fidelity UI, including filters, event cards and the booking flow. The InstaPass AI page works as a conversational assistant that matches fans with events they will love, and I explored two directions for the QR product page: a clean feature-led layout and a bolder, mascot-led version. I also designed an 18-slide investor deck, and gathered feedback on the flows through team-based user simulations.',
+      images: [img('ai-assistant', 'InstaPass AI assistant recommending events in a browser')],
     },
     {
       heading: 'Outcome',
-      body: 'Events are easy to browse by category, the details are visible at a glance, and buying, saving or sharing a ticket takes only a few steps. The visual energy stays without getting in the way of the information.',
+      body: 'Fans can browse by category, ask the assistant for ideas and book a ticket in a few steps, while brands get a clear story for using dynamic QR codes. The designs were approved and handed off to developers.',
     },
     {
       heading: 'Key screens',
-      body: 'The event hero, the category grid, and the testimonials and partners section.',
+      body: 'Two directions for the QR code product page, four pages from top to bottom, and the investor pitch deck.',
       images: [
-        img('key-hero', 'Event hero: Houston Rockets at LA'),
-        img('key-categories', 'Event categories grid'),
-        img('key-testimonials', 'Testimonials, partners and footer'),
+        img('qr-codes', 'Two directions for the dynamic QR codes product page'),
+        img('full-pages', 'Ticketing, InstaPass AI and QR code pages, top to bottom'),
+        img('pitch-deck', 'All 18 slides of the InstaPass investor deck'),
+        [
+          img('pitch-story', 'Pitch deck cover and story slides'),
+          img('pitch-market', 'Pitch deck product and market slides'),
+        ],
       ],
     },
     {
       heading: 'Key takeaways',
-      body: 'A content-heavy marketplace becomes usable when each screen shows only what matters most. Imagery, typography and contrast can keep the energy high without making pages harder to scan.',
+      body: 'A content-heavy marketplace becomes usable when each screen shows only what matters most. Exploring two visual directions for the same page made it easier for the team to choose with confidence, and designing the pitch deck kept the product story consistent from website to investors.',
     },
   ],
 }

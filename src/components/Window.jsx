@@ -70,6 +70,20 @@ export default function Window({ closeRequest, title, width, minWidth = 0, heigh
     if (event.key === 'Escape') close()
   }
 
+  // Clicking empty space outside every window closes it. Clicks on other windows,
+  // desktop icons, the dock or links are left alone, so they keep their own behaviour.
+  const closeRef = useRef(close)
+  closeRef.current = close
+  useEffect(() => {
+    const onOutside = (event) => {
+      if (event.button !== 0) return
+      if (event.target.closest('[role="dialog"], button, a, [role="button"], [role="link"]')) return
+      closeRef.current()
+    }
+    document.addEventListener('pointerdown', onOutside)
+    return () => document.removeEventListener('pointerdown', onOutside)
+  }, [])
+
   // Drag by the title bar, like a macOS window. Uses the `translate` property so it
   // doesn't fight the zoom animation, which runs on `transform`.
   const start = (cascade % 8) * CASCADE_STEP

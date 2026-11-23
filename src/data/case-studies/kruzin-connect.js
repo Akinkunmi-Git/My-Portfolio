@@ -2,16 +2,19 @@ import { imageSet } from './images.js'
 
 // Card layout, with a short subtitle and challenge / how I worked / outcome sections.
 const img = imageSet('kruzin-connect', {
-  hero: [2400, 1360],
-  problem: [2400, 1650],
-  solution: [2400, 1285],
-  'user-flow': [2400, 1495],
+  hero: [2400, 1350],
+  mission: [2400, 1350],
+  booking: [2400, 1350],
+  testimonials: [2400, 1350],
+  team: [2400, 1958],
+  sections: [2400, 1350],
+  'full-pages': [2400, 2904],
 })
 
 export const kruzinConnect = {
   heading: 'Kruzin Connect',
-  subtitle: 'Safe, simple rides from booking to arrival.',
-  role: 'Product Designer & WordPress Developer',
+  subtitle: 'Safe, reliable, customer-first rides.',
+  role: 'Product Designer',
   meta: [
     { label: 'Platform', value: 'Mobility' },
     { label: 'Year', value: '2023' },
@@ -19,33 +22,38 @@ export const kruzinConnect = {
     { label: 'Duration', value: '2 Weeks' },
     { label: 'Website', value: 'kruzinconnect.com', href: 'https://kruzinconnect.com/', size: 'small' },
   ],
-  hero: img('hero', 'Kruzin Connect website on a laptop and booking screen on a phone'),
+  hero: img('hero', 'Kruzin Connect home page on a laptop, beside the project intro'),
   sections: [
     {
-      body: 'Kruzin Connect is a ride-hailing platform that connects riders with drivers for everyday trips, including work, medical appointments and community services. The product includes a marketing website and a mobile app.',
+      body: 'Kruzin Connect is a transportation service offering door-to-door rides, mobility assistance and alternative transport. I designed and built its responsive website in WordPress and Elementor: a home page and a team page, with easy booking and contact.',
     },
     {
       heading: 'The challenge',
-      body: 'For many riders, reliable transportation is essential. Booking and taking a ride had to feel simple and safe, with clear information from booking to arrival, and the website had to explain the service clearly.',
-      images: [img('problem', '“Our Mission” section of the Kruzin Connect website on a laptop')],
+      body: 'For many riders, reliable transport is essential, whether for work, medical appointments or community services. The website had to explain the service clearly, earn trust quickly, and make booking a ride or getting in touch feel effortless.',
+      images: [img('mission', '“Our Mission” and “Why Kruzin” sections in a browser')],
     },
     {
       heading: 'How I worked',
-      body: 'I designed the website and app in Figma, covering the rider journey, booking and tracking flows, and a visual system shared by both. In the app, riders enter a destination, get matched with a nearby driver, and see the driver’s details, rating, live location and ETA, with call, chat and trip sharing always within reach. I then built the website in WordPress.',
-      images: [img('solution', 'Destination search and driver-on-the-way screens')],
+      body: 'The home page moves from a clear promise to the company mission and the reasons riders choose Kruzin. Rider testimonials and quick answers to common questions build confidence before booking, and a strong call to action sits next to a simple contact form, with the phone number always in view. A matching team page introduces every leader with a photo card.',
+      images: [img('booking', '“Get Kruzin today” call to action beside the contact form')],
     },
     {
       heading: 'Outcome',
-      body: 'Riders can book, track, pay and review their ride history in one place, with safety features at every stage. The website and app share one brand, and building the site myself kept it faithful to the design.',
+      body: 'Visitors can understand the service, see who runs it and book or get in touch from anywhere on the page. Building the site myself in WordPress kept it faithful to the design. I also designed the web and mobile booking experience, which the client approved.',
     },
     {
       heading: 'Key screens',
-      body: 'Booking a ride, the live route, payment and trip history.',
-      images: [img('user-flow', 'Ride booking, live route, payment and trip history screens')],
+      body: 'Testimonials and FAQs, the team page, key home page sections, and the home and team pages from top to bottom.',
+      images: [
+        img('testimonials', '“What clients say” testimonials and FAQs in a browser'),
+        img('team', '“Meet the people behind Kruzin” team page in a browser'),
+        img('sections', 'Home, Why Kruzin and Get Kruzin today sections in browsers'),
+        img('full-pages', 'Kruzin Connect home and team pages, top to bottom'),
+      ],
     },
     {
       heading: 'Key takeaways',
-      body: 'Trust in a ride app comes from small details: showing the right information at each stage and keeping safety features easy to reach. Building the website in WordPress showed me how the design holds up as a real product.',
+      body: 'Trust in a transport service comes from small details: a clear promise, real voices and a phone number that is never hard to find. Building the website in WordPress showed me how the design holds up as a real product.',
     },
   ],
 }

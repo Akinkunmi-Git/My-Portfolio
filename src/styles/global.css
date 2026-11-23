@@ -32,7 +32,7 @@
   --u: calc(var(--u-base) * var(--window-scale));
 
   /* Window */
-  --window-max-w: calc(1353 * var(--u));
+  --window-max-w: calc(1415 * var(--u));
   --window-bg: #f5f5f5;
   --window-radius: calc(28 * var(--u));
   --window-shadow: none;

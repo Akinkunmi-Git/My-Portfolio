@@ -44,7 +44,8 @@
 
 .label {
   flex: none;
-  width: calc(56 * var(--u));
+  /* Wide enough for the longest label, "Location". */
+  width: calc(76 * var(--u));
   font-size: max(12px, calc(16 * var(--u)));
   font-weight: 500;
   text-transform: uppercase;
@@ -57,12 +58,14 @@
   min-width: 0;
   font-size: max(13px, calc(16 * var(--u)));
   color: var(--cs-body);
-  white-space: nowrap;
+  /* Long values (the role) wrap between words; the email never breaks. */
+  white-space: normal;
 }
 
 .value a {
   color: #009dff;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .value a:hover {

@@ -6,20 +6,27 @@ const WHATSAPP = 'https://wa.me/2348166401692'
 
 const details = [
   { label: 'Name', value: 'Akinkunmi Victor' },
-  { label: 'Role', value: 'Product Designer · Front-End Developer' },
+  { label: 'Role', value: 'Product Designer · UI/UX Designer · WordPress Developer' },
+  { label: 'Location', value: 'Lagos, Nigeria · Open to remote' },
   { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
 ]
 
+// Matches the Core skills on the CV.
 const expertise = [
   'Product Design',
-  'UI/UX',
-  'Web Design',
-  'Front-End Development',
-  'Figma',
-  'WordPress',
-  'Claude Code',
-  'Prototyping',
+  'UI/UX Design',
+  'User Flows',
+  'Information Architecture',
+  'Wireframing',
+  'Interactive Prototyping',
+  'Design Systems',
+  'Dashboards & Admin',
+  'E-commerce & Checkout',
   'Responsive Design',
+  'Figma',
+  'WordPress & Elementor',
+  'HTML & CSS',
+  'Claude Code',
 ]
 
 // Content and layout follow the About Me popup design.
@@ -51,20 +58,17 @@ export default function AboutMe() {
 
       <section className={styles.card}>
         <p className={styles.body}>
-          I’m a Product Designer with over three years of experience designing clear, intuitive digital products
-          for web and mobile. My work spans product design, UI/UX design and web design, turning ideas into
-          user-centered solutions that balance usability, visual quality and business goals.
+          I’m a Product Designer with over three years of freelance experience designing web and mobile products
+          for e-commerce, healthcare, entertainment, travel, events, mobility and nonprofit clients.
         </p>
         <p className={styles.body}>
-          I work across the full design process, from user research and journey mapping to wireframes,
-          high-fidelity interfaces, prototypes and design systems, with a focus on clarity and purpose in every
-          project. I also build responsive websites in WordPress and use Figma, HTML, CSS and Claude Code to take
-          designs from concept to a working product.
+          I work with product managers from user flows and wireframes to high-fidelity UI, interactive prototypes
+          and reusable components in Figma, then hand off to developers or build the site myself in WordPress
+          (Elementor), HTML/CSS and Claude Code.
         </p>
         <p className={styles.body}>
-          I believe good design goes beyond appearance. It should solve real problems, simplify complex
-          interactions and create meaningful experiences for the people who use it. I enjoy collaborating with
-          teams to turn ambitious ideas into thoughtful, well-crafted digital products.
+          I’ve designed and built four live client websites. After launch, one grew users by over 40%, another
+          raised donations by 20%, and a third lifted enquiry form submissions by 12%.
         </p>
       </section>
 

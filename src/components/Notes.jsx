@@ -1,94 +1,190 @@
 import { useState } from 'react'
 import styles from './Notes.module.css'
 
-// Content and layout follow the Notes popup design (Experience and About notes).
+// Same structure and wording as the CV (Akinkunmi_Victor_Resume.pdf).
+const freelance = {
+  title: 'Freelance Product Designer & Web Developer',
+  dates: 'Apr 2023 to Sep 2026',
+  context: 'Freelance · Client projects across seven industries',
+}
+
 const experience = [
   {
-    role: 'Product Designer & Developer',
     company: 'Belleza Detty December',
-    year: '2026',
+    role: 'UI/UX & Web Designer',
+    dates: 'Jul 2026 to Sep 2026',
+    context: 'E-commerce',
+    site: { label: 'bellezaworld.com', href: 'https://www.bellezaworld.com/' },
     points: [
-      'Redesigned the e-commerce experience end to end and developed the new platform using Claude Code.',
-      'Introduced a personalized Basket feature that lets users build and manage their own prepaid provision plans.',
-      'Designed clear installment-based checkout and payment-plan flows across desktop and mobile.',
+      'Redesigned and launched the e-commerce experience, simplifying package selection and the shopping flow.',
+      'Introduced a personalised basket that lets customers choose products based on their preferences.',
+      'Mapped the purchase journey (package, delivery slot, basket, payment and delivery) into a clearer checkout, redesigned the admin side, and built the site using Claude Code.',
     ],
+    result: 'users grew by over 40% after the redesign (admin metrics), and existing users responded positively to the easier product discovery and navigation.',
   },
   {
-    role: 'UI/UX Designer & WordPress Developer',
-    company: 'Selected Medical Consultants',
-    year: '2025',
+    company: 'SMC Medical Consultants',
+    role: 'UI/UX & Web Designer',
+    dates: 'Sep 2025 to Oct 2025',
+    context: 'Healthcare revenue-cycle consulting',
+    site: { label: 'selectedmedicalconsultants.com', href: 'https://selectedmedicalconsultants.com/' },
     points: [
-      'Led the end-to-end design and build of a healthcare revenue-cycle consulting website in Figma and WordPress.',
-      'Presented complex healthcare services as a clear, credible experience across multiple divisions and service lines.',
-      'Structured service information and request flows to help providers find the right service and get started.',
+      'Designed the website in Figma and built it in WordPress.',
+      'Structured service pages and enquiry routes so healthcare providers can understand complex services and find the right support.',
+      'Presented design documentation for the proposed experience; the client approved it after one round of revisions.',
     ],
+    result: 'built working enquiry forms for providers to submit service requests; form submissions rose 12% after launch.',
   },
   {
-    role: 'UI/UX Designer & WordPress Developer',
-    company: 'The RightWay Foundation',
-    year: '2025',
-    points: [
-      'Designed and built the website in Figma and WordPress for a nonprofit supporting transition-age foster youth.',
-      'Connected the organization’s mission to clear pathways for donations, programs and community involvement.',
-      'Organized a broad range of programs and events into a clear, action-focused structure.',
-    ],
-  },
-  {
-    role: 'Product & Landing Page Designer',
     company: 'TapPlay',
-    year: '2025',
-    points: [
-      'Designed the mobile app and landing page for an NFC platform that turns physical merchandise into instant digital access.',
-      'Brought the artist and fan experiences together into one clear, two-sided product.',
-      'Explained a new and unfamiliar concept through a focused landing page that communicates its value at a glance.',
-    ],
-  },
-  {
-    role: 'Product Designer & Developer',
-    company: 'NamelessShop',
-    year: '2024',
-    points: [
-      'Designed the e-commerce and membership experience for a fashion brand built around shared ownership.',
-      'Created a connected system spanning the storefront, member and owner dashboards, accounts and admin.',
-      'Simplified the co-ownership model across user tiers, making it easier to understand and navigate.',
-    ],
-  },
-  {
     role: 'Product Designer',
-    company: 'Breadcrumbz',
-    year: '2024',
+    dates: 'Aug 2025 to Oct 2025',
+    context: 'Entertainment · NFC-powered music platform',
     points: [
-      'Designed the end-to-end experience and interactive prototype for a travel discovery app.',
-      'Defined the journey from discovering destinations to planning and booking trips shared by other travelers.',
-      'Brought destinations, travel tips, photos, maps and bookings together in one cohesive mobile experience.',
+      'Mapped the fan journey from NFC tap and artist discovery to merchandise and music playback.',
+      'Designed artist flows, artist dashboards and admin interfaces.',
+      'Worked with the product manager to define user needs and review proposed experiences.',
+      'Received design approval and handed off the completed designs to developers.',
     ],
   },
   {
-    role: 'UI/UX Designer',
+    company: 'The RightWay Foundation',
+    role: 'UI/UX & Web Designer',
+    dates: 'Jul 2025 to Sep 2025',
+    context: 'Nonprofit',
+    site: { label: 'therightwayfoundation.org', href: 'https://therightwayfoundation.org/' },
+    points: [
+      'Designed the website in Figma and built it in WordPress, with responsive layouts for desktop, tablet and mobile.',
+      'Delivered programme, donation, support-service, events, shop and blog pages that the organisation now uses.',
+      'Structured the site so visitors can explore programmes and resources easily.',
+    ],
+    result: 'donations rose 20% after launch, helped by faster load times and a fully mobile-responsive layout.',
+  },
+  {
     company: 'InstaPass',
-    year: '2024',
+    role: 'Product Designer',
+    dates: 'Nov 2024 to Dec 2024',
+    context: 'Events and ticketing',
     points: [
-      'Designed the UI/UX for an event discovery and ticketing platform covering sports, concerts, festivals, comedy and theater.',
-      'Created a visual, easy-to-scan browsing experience with a fast path from discovery to purchase.',
+      'Designed an event discovery and ticketing experience covering concerts, sports, festivals, comedy and theatre.',
+      'Defined the information architecture, user flows, wireframes and high-fidelity UI, including filters, event cards and the booking flow.',
+      'Gathered feedback on the flows through team-based user simulations.',
+      'Received design approval and handed off the completed designs to developers.',
     ],
   },
   {
-    role: 'Product Designer & WordPress Developer',
-    company: 'Kruzin Connect',
-    year: '2023',
+    company: 'Breadcrumbz',
+    role: 'Product Designer',
+    dates: 'Sep 2024 to Oct 2024',
+    context: 'Travel · Mobile app',
     points: [
-      'Led the product design for a ride-hailing platform across web and mobile, focused on safe and accessible transport.',
-      'Designed the booking, live tracking, in-app payment and safety flows, and developed the marketing website in WordPress.',
-      'Built trust throughout the rider journey with driver details, real-time ETAs and one-tap safety options.',
+      'Designed a travel discovery and planning app covering destinations, trails, itineraries, maps and travel resources.',
+      'Reviewed user needs with the product manager and gathered informal feedback through team-based testing.',
+      'Produced responsive mobile UI and interactive prototypes in Figma.',
+      'Received design approval and handed off the completed designs to developers.',
+    ],
+  },
+  {
+    company: 'NamelessShop',
+    role: 'UI/UX & Product Designer',
+    dates: 'Jan 2024 to Jul 2024',
+    context: 'E-commerce and membership',
+    site: { label: 'namelessshop.biz', href: 'https://namelessshop.biz/' },
+    points: [
+      'Designed a live e-commerce and membership platform: storefront, checkout, membership features, customer dashboard, admin interface and transactional emails.',
+      'Structured the shopping experience to make the shared-ownership and membership model easier to understand.',
+      'Created responsive layouts and reusable UI components in Figma, implemented by the development team.',
+      'Worked with the product manager and developers through regular design reviews to align the designs with product requirements.',
+    ],
+  },
+  {
+    company: 'Kruzin Connect',
+    role: 'Product Designer',
+    dates: 'Apr 2023 to May 2024',
+    context: 'Mobility (ride-hailing)',
+    site: { label: 'kruzinconnect.com', href: 'https://kruzinconnect.com/' },
+    points: [
+      'Designed web and mobile interfaces centred on a simple booking experience; the client approved the designs.',
+      'Defined the user flows and core ride-booking and trip-management screens.',
+      'Designed and built the company’s responsive website in WordPress and Elementor.',
     ],
   },
 ]
 
+// Self-initiated concepts, written in the same pattern as client work.
+const personal = [
+  {
+    company: 'Kraven',
+    role: 'Product Designer',
+    context: 'Fintech · Mobile wallet app',
+    points: [
+      'Designed a mobile wallet for instant transfers, bills, airtime and cashback, from onboarding to every money flow.',
+      'Designed a sign-up flow built around BVN verification, a 4-digit PIN and Face ID.',
+      'Designed a four-step transfer flow that keeps the amount in view and asks for approval only once.',
+    ],
+  },
+  {
+    company: 'Neuro',
+    role: 'Product Designer',
+    context: 'AI and Web3 · Web and mobile app',
+    points: [
+      'Designed a decentralised AI workspace for uploading datasets, training models and deploying AI agents.',
+      'Designed the landing page, a wallet-connected web dashboard and a companion mobile app.',
+      'Structured long upload forms into clear groups so they stay usable on a small screen.',
+    ],
+  },
+  {
+    company: 'Breadcrumbz Travel',
+    role: 'Product Designer',
+    context: 'Travel · Web and mobile app',
+    points: [
+      'Explored a new product direction for Breadcrumbz: flight and hotel booking, trip management, an AI assistant and rewards.',
+      'Designed matching web and mobile experiences, from search to confirmed booking.',
+    ],
+  },
+  {
+    company: 'Breadcrumbz City AI',
+    role: 'Product Designer',
+    context: 'AI product · Website',
+    points: [
+      'Designed a nine-page website for an AI city concierge delivered by SMS.',
+      'Designed dedicated solution pages for city services, tourism, sport and events, plus social and favicon assets.',
+    ],
+  },
+  {
+    company: 'Breadcrumbz.ai',
+    role: 'Product Designer',
+    context: 'Travel and AI · Responsive web',
+    points: [
+      'Designed a responsive landing page and plan-based sign-up for an AI travel assistant.',
+      'Designed separate layouts for desktop, tablet and mobile, including email and phone verification.',
+    ],
+  },
+  {
+    company: 'BriskPay',
+    role: 'Product Designer',
+    context: 'Fintech · Landing page',
+    points: ['Designed a landing page for a payments app covering bill splitting, international transfers and virtual cards.'],
+  },
+  {
+    company: 'VitaSync',
+    role: 'Product Designer',
+    context: 'HealthTech · Landing page',
+    points: ['Designed a landing page for a health-tracking platform, including value cards, a care-team section and subscription plans.'],
+  },
+  {
+    company: 'Freshume',
+    role: 'Product Designer',
+    context: 'Web3 · Landing page',
+    points: ['Designed a landing page that explains blockchain-verified credentials through feature cards and a six-step process.'],
+  },
+]
+
 const about = [
-  'I’m Akinkunmi, a Product Designer who creates digital products that are simple, useful and easy to navigate.',
-  'For over three years, I’ve designed digital products and websites across e-commerce, healthcare, entertainment, travel, events and the nonprofit sector. My work covers the full process, from user flows and wireframes to high-fidelity UI, prototypes and responsive web design.',
-  'I believe good design should look good, but more importantly, it should make things easier for people. My approach combines thoughtful UX, clear visual systems and simple interfaces to turn complex ideas into products people can understand and use.',
-  'Alongside design, I build websites in WordPress and use HTML, CSS and Claude Code to bring ideas to life. Understanding both design and development helps me create work that is practical to build.',
+  'I’m Akinkunmi, a Product Designer based in Lagos, Nigeria, and open to remote work.',
+  'For over three years, I’ve worked as a freelance product designer, designing web and mobile products for e-commerce, healthcare, entertainment, travel, events, mobility and nonprofit clients.',
+  'I work with product managers from user flows and wireframes to high-fidelity UI, interactive prototypes and reusable components in Figma, then hand off to developers or build the site myself in WordPress (Elementor), HTML/CSS and Claude Code.',
+  'I’ve designed and built four live client websites. After launch, one grew users by over 40%, another raised donations by 20%, and a third lifted enquiry form submissions by 12%.',
   'I’m always interested in working on products that solve real problems, create meaningful experiences and have room to grow.',
 ]
 
@@ -99,9 +195,41 @@ const notes = [
     title: 'About',
     preview: 'I’m Akinkunmi, a produ…',
     // Phones have room for more, so show a longer preview there.
-    mobilePreview: 'I’m Akinkunmi, a Product Designer who creates digital products that are simple, useful and easy to navigate.',
+    mobilePreview: 'I’m Akinkunmi, a Product Designer based in Lagos, Nigeria, and open to remote work.',
   },
 ]
+
+// "Company · Role · Dates", a grey context line, bullets, then a bold Result if there is one.
+function Job({ job }) {
+  return (
+    <section className={styles.job}>
+      <h4 className={styles.jobTitle}>
+        {[job.company, job.role, job.dates].filter(Boolean).join(' · ')}
+      </h4>
+      <p className={styles.jobContext}>
+        {job.context}
+        {job.site && (
+          <>
+            {' · '}
+            <a href={job.site.href} target="_blank" rel="noopener noreferrer">
+              {job.site.label}
+            </a>
+          </>
+        )}
+      </p>
+      <ul className={styles.points}>
+        {job.points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+        {job.result && (
+          <li>
+            <strong>Result:</strong> {job.result}
+          </li>
+        )}
+      </ul>
+    </section>
+  )
+}
 
 export default function Notes() {
   const [current, setCurrent] = useState('experience')
@@ -130,17 +258,18 @@ export default function Notes() {
         {current === 'experience' ? (
           <>
             <h2 className={styles.title}>Experience</h2>
+            <h3 className={styles.groupTitle}>
+              {freelance.title} · {freelance.dates}
+            </h3>
+            <p className={styles.groupContext}>{freelance.context}</p>
             {experience.map((job) => (
-              <section key={job.company} className={styles.job}>
-                <h3 className={styles.jobTitle}>
-                  {job.role} — {job.company} · [{job.year}]
-                </h3>
-                <ul className={styles.points}>
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </section>
+              <Job key={job.company} job={job} />
+            ))}
+
+            <h2 className={`${styles.title} ${styles.subTitle}`}>Personal projects</h2>
+            <p className={styles.groupContext}>Self-initiated concepts</p>
+            {personal.map((job) => (
+              <Job key={job.company} job={job} />
             ))}
           </>
         ) : (

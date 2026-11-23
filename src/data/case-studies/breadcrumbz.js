@@ -2,20 +2,21 @@ import { imageSet } from './images.js'
 
 // Card layout, with a short subtitle and challenge / how I worked / outcome sections.
 const img = imageSet('breadcrumbz', {
-  hero: [2400, 1600],
-  problem: [2400, 2051],
-  solution: [2400, 2051],
-  'user-flow': [2400, 1135],
-  'key-1': [2400, 2122],
-  'key-2': [2400, 2122],
-  'key-3': [2400, 1264],
-  'key-4': [2400, 1264],
-  'key-5': [2400, 1694],
+  hero: [2400, 1350],
+  'share-and-plan': [2400, 1350],
+  'plan-with-ai': [2400, 1350],
+  onboarding: [2400, 1350],
+  feed: [2400, 1350],
+  'map-tipping': [2400, 1350],
+  'my-profile': [2400, 1350],
+  messages: [2400, 1350],
+  'trip-dashboard': [2400, 1350],
+  'book-flight': [2400, 1350],
 })
 
 export const breadcrumbz = {
   heading: 'Breadcrumbz',
-  subtitle: 'Travel planning built on real trips, not reviews.',
+  subtitle: 'Discover the world through the lenses of others.',
   role: 'Product Designer',
   meta: [
     { label: 'Platform', value: 'Travel' },
@@ -23,46 +24,41 @@ export const breadcrumbz = {
     { label: 'Tool', value: 'Figma' },
     { label: 'Duration', value: '4 Weeks' },
   ],
-  hero: img('hero', 'Breadcrumbz welcome screen on a phone held in two hands'),
+  hero: img('hero', 'Breadcrumbz app screens on three phones, beside the project intro'),
   sections: [
     {
-      body: 'Breadcrumbz is a travel app where people follow “breadcrumbz”: trails of places, photos and tips shared by other travelers. From a single journey, users can discover places, plan and book a trip, and share their own.',
+      body: 'Breadcrumbz is a social travel app where people share “breadcrumbs” of the places they love, plan trips with an AI assistant, and book flights and stays. I designed the iOS app in Figma, from onboarding to booking.',
     },
     {
-      columns: [
-        {
-          heading: 'The challenge',
-          body: 'Planning a trip means jumping between review sites, blogs and social media. Information is scattered, and it is hard to discover places through the experiences of real people.',
-          images: [img('problem', 'Welcome screen and trip feed')],
-        },
-        {
-          heading: 'How I worked',
-          body: 'I designed the end-to-end experience in Figma, from the user journey to high-fidelity screens and an interactive prototype. Real trips became trails others can follow, with discovery, planning and booking in one flow.',
-          images: [img('solution', 'Profile and trip detail screens')],
-        },
-      ],
+      heading: 'The challenge',
+      body: 'Planning a trip means jumping between review sites, blogs, social media and booking apps. Information is scattered, and it is hard to discover places through the experiences of real people.',
+      images: [img('share-and-plan', 'Sharing places and planning a trip with AI, side by side')],
+    },
+    {
+      heading: 'How I worked',
+      body: 'I reviewed user needs with the product manager, then designed two connected halves. On the social side, travellers share breadcrumbs, browse a feed of places from other people, explore them on a map, save favourites and tip the creators who shared them. On the planning side, they chat with an AI planner, pick destinations from visual suggestions, build an itinerary, track budgets and savings on a trip dashboard, message other travellers and book flights. I tested the flows informally with the team and built interactive prototypes.',
+      images: [img('plan-with-ai', 'Six-step flow for planning a trip with the AI assistant')],
     },
     {
       heading: 'Outcome',
-      body: 'A traveler can follow a trail, explore it through maps and city guides, build their own route with flights and stays, and share the trip afterwards, all without leaving the app. The prototype covers the whole journey, from first inspiration to booking.',
+      body: 'A traveller can find inspiration from real people, turn it into a planned trip and book it, all without leaving the app. The designs were approved and handed off to developers.',
     },
     {
       heading: 'Key screens',
-      body: 'The user flow, followed by adding breadcrumbz, trip planning, maps and guides, booking and payment.',
+      body: 'Onboarding, the feed, map and tipping, your profile, messages, the trip dashboard and booking a flight.',
       images: [
-        img('user-flow', 'User flow from messages and trip planning to booking and review'),
-        [
-          img('key-1', 'Add breadcrumbz and trip planner screens'),
-          img('key-2', 'Trip budget and traveller details screens'),
-        ],
-        img('key-3', 'Feed, trip progress, map and city guide screens'),
-        img('key-4', 'Place detail, calendar, trip photos and payment screens'),
-        img('key-5', 'Welcome screens about tips from friends and capturing moments'),
+        img('onboarding', 'Onboarding: splash, welcome, sign up, log in, profile and interests'),
+        img('feed', 'Feed, breadcrumb details, notifications and profiles'),
+        img('map-tipping', 'Map, breadcrumb, saved crumbz and tipping a creator'),
+        img('my-profile', 'My profile and adding a breadcrumb'),
+        img('messages', 'Messages, chat and video call'),
+        img('trip-dashboard', 'Trip dashboard, savings goal, calendar, stops and stays'),
+        img('book-flight', 'Booking a flight from traveller details to confirmation'),
       ],
     },
     {
       heading: 'Key takeaways',
-      body: 'Travel discovery feels personal when recommendations come from people rather than ratings. Keeping discovery, planning and booking in one flow meant every step had to be simple and clear. Next, I would test the trail format with travelers to learn how they balance following trips and creating their own.',
+      body: 'Travel discovery feels personal when recommendations come from people rather than ratings. Linking the social feed to planning and booking meant every step had to be simple and clear. Next, I would test the breadcrumb format with travellers to learn how they balance following trips and sharing their own.',
     },
   ],
 }

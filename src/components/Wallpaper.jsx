@@ -2,10 +2,23 @@ import { useEffect, useRef } from 'react'
 import styles from './Wallpaper.module.css'
 
 /*
-  Neutral grey wallpaper with film grain.
-  Moving the mouse shifts the light and shade at different depths (parallax)
-  and brings up a soft glow under the cursor.
+  Night-dune wallpaper with soft motion: the scene drifts and zooms very slowly,
+  stars twinkle in the sky, and moving the mouse shifts the scene slightly (parallax)
+  with a faint glow under the cursor. All motion is off for reduced-motion users.
 */
+
+// Fixed star positions (percent of the screen, upper sky only) so they don't jump between renders.
+const STARS = Array.from({ length: 34 }, (_, i) => {
+  const r = (n) => ((Math.sin((i + 1) * n) * 10000) % 1 + 1) % 1
+  return {
+    left: `${(r(12.9898) * 100).toFixed(2)}%`,
+    top: `${(r(78.233) * 38).toFixed(2)}%`,
+    size: 1 + Math.round(r(39.425) * 1.5),
+    delay: `${(r(4.17) * 6).toFixed(2)}s`,
+    duration: `${(4 + r(9.31) * 5).toFixed(2)}s`,
+  }
+})
+
 export default function Wallpaper() {
   const ref = useRef(null)
 
@@ -35,13 +48,22 @@ export default function Wallpaper() {
 
   return (
     <div ref={ref} className={styles.wallpaper} aria-hidden="true">
-      <div className={`${styles.blob} ${styles.highlight}`} />
-      <div className={`${styles.blob} ${styles.shade}`} />
-      <div className={`${styles.blob} ${styles.sheen}`} />
-      {/* Portrait backdrop is switched off for now; to restore it, add back:
-          <img className={styles.portrait} src="/assets/desktop/portrait-bg.webp" alt="" draggable="false" /> */}
+      <div className={styles.parallax}>
+        <picture className={styles.scene}>
+          <source media="(max-aspect-ratio: 3/4)" srcSet="/assets/desktop/wallpaper-dunes-mobile.webp" />
+          <img src="/assets/desktop/wallpaper-dunes.webp" alt="" draggable="false" fetchpriority="high" />
+        </picture>
+      </div>
+      <div className={styles.stars}>
+        {STARS.map((s, i) => (
+          <span
+            key={i}
+            style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, animationDuration: s.duration }}
+          />
+        ))}
+      </div>
       <div className={styles.glow} />
-      <div className={styles.grain} />
+      <div className={styles.vignette} />
     </div>
   )
 }
