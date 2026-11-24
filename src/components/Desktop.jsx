@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import DesktopIcon from './DesktopIcon.jsx'
 import Dock from './Dock.jsx'
 import Wallpaper from './Wallpaper.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import { projects, DESKTOP_FRAME } from '../data/projects.js'
 import styles from './Desktop.module.css'
 
@@ -37,6 +38,7 @@ export default function Desktop({ onOpen }) {
           </li>
         ))}
       </ul>
+      <ThemeToggle />
       <Dock onOpen={onOpen} />
     </main>
   )

@@ -16,7 +16,7 @@ const img = imageSet('kraven', {
 })
 
 export const kraven = {
-  heading: 'Kraven',
+  heading: 'Kraven Mobile App',
   subtitle: 'Money moves, made simple.',
   role: 'Product Designer',
   meta: [

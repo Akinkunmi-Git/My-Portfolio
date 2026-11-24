@@ -114,7 +114,7 @@ const experience = [
 // Self-initiated concepts, written in the same pattern as client work.
 const personal = [
   {
-    company: 'Kraven',
+    company: 'Kraven Mobile App',
     role: 'Product Designer',
     context: 'Fintech · Mobile wallet app',
     points: [
@@ -134,30 +134,14 @@ const personal = [
     ],
   },
   {
-    company: 'Breadcrumbz Travel',
+    company: 'Breadcrumbz Concepts',
     role: 'Product Designer',
-    context: 'Travel · Web and mobile app',
+    context: 'Travel and AI · Websites and web app',
     points: [
-      'Explored a new product direction for Breadcrumbz: flight and hotel booking, trip management, an AI assistant and rewards.',
-      'Designed matching web and mobile experiences, from search to confirmed booking.',
-    ],
-  },
-  {
-    company: 'Breadcrumbz City AI',
-    role: 'Product Designer',
-    context: 'AI product · Website',
-    points: [
-      'Designed a nine-page website for an AI city concierge delivered by SMS.',
-      'Designed dedicated solution pages for city services, tourism, sport and events, plus social and favicon assets.',
-    ],
-  },
-  {
-    company: 'Breadcrumbz.ai',
-    role: 'Product Designer',
-    context: 'Travel and AI · Responsive web',
-    points: [
+      'Explored three new product directions for Breadcrumbz, each powered by AI.',
+      'Designed a nine-page website for an AI city concierge delivered by SMS, with solution pages for city services, tourism, sport and events.',
       'Designed a responsive landing page and plan-based sign-up for an AI travel assistant.',
-      'Designed separate layouts for desktop, tablet and mobile, including email and phone verification.',
+      'Designed a web and mobile app for booking flights and hotels, managing trips and earning rewards.',
     ],
   },
   {

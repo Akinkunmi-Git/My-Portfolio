@@ -15,7 +15,7 @@ const img = imageSet('breadcrumbz', {
 })
 
 export const breadcrumbz = {
-  heading: 'Breadcrumbz',
+  heading: 'Breadcrumbz Mobile App',
   subtitle: 'Discover the world through the lenses of others.',
   role: 'Product Designer',
   meta: [

@@ -11,7 +11,7 @@
   flex-direction: column;
   gap: calc(10 * var(--u));
   padding: calc(18 * var(--u)) calc(16 * var(--u));
-  border-right: 1.5px solid #e6e1e1;
+  border-right: 1.5px solid var(--line);
 }
 
 .item {
@@ -25,7 +25,7 @@
 }
 
 .item:hover {
-  background: rgba(133, 181, 202, 0.18);
+  background: var(--hover-tint);
 }
 
 .item:focus-visible {
@@ -99,7 +99,7 @@
   margin: 0 0 calc(22 * var(--u));
   font-size: max(13px, calc(15 * var(--u)));
   line-height: 1.4;
-  color: #6b6b6b;
+  color: var(--text-muted);
 }
 
 .jobTitle {
@@ -107,18 +107,18 @@
   font-size: max(14px, calc(16 * var(--u)));
   font-weight: 600;
   line-height: 1.35;
-  color: #1f1f1f;
+  color: var(--text-strong);
 }
 
 .jobContext {
   margin: 0 0 calc(10 * var(--u));
   font-size: max(13px, calc(15 * var(--u)));
   line-height: 1.4;
-  color: #6b6b6b;
+  color: var(--text-muted);
 }
 
 .jobContext a {
-  color: #3a89ad;
+  color: var(--accent-link);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -139,7 +139,7 @@
 .paragraph {
   font-size: max(13px, calc(16 * var(--u)));
   line-height: 1.45;
-  color: #2b2b2b;
+  color: var(--text);
 }
 
 .points li::marker {

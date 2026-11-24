@@ -2,9 +2,11 @@ import { useEffect, useRef } from 'react'
 import styles from './Wallpaper.module.css'
 
 /*
-  Night-dune wallpaper with soft motion: the scene drifts and zooms very slowly,
-  stars twinkle in the sky, and moving the mouse shifts the scene slightly (parallax)
-  with a faint glow under the cursor. All motion is off for reduced-motion users.
+  Two wallpapers that cross-fade with the theme, both drifting and zooming very slowly
+  and shifting a little with the mouse (parallax):
+  - Light: sunset dunes, with a soft haze of blown sand drifting across.
+  - Dark: night dunes, with twinkling stars.
+  A faint glow follows the cursor in both. All motion is off for reduced-motion users.
 */
 
 // Fixed star positions (percent of the screen, upper sky only) so they don't jump between renders.
@@ -48,22 +50,38 @@ export default function Wallpaper() {
 
   return (
     <div ref={ref} className={styles.wallpaper} aria-hidden="true">
-      <div className={styles.parallax}>
-        <picture className={styles.scene}>
-          <source media="(max-aspect-ratio: 3/4)" srcSet="/assets/desktop/wallpaper-dunes-mobile.webp" />
-          <img src="/assets/desktop/wallpaper-dunes.webp" alt="" draggable="false" fetchpriority="high" />
-        </picture>
+      {/* Light: sunset dunes */}
+      <div className={styles.light}>
+        <div className={styles.parallax}>
+          <picture className={styles.scene}>
+            <source media="(max-aspect-ratio: 3/4)" srcSet="/assets/desktop/wallpaper-dunes-day-mobile.webp" />
+            <img src="/assets/desktop/wallpaper-dunes-day.webp" alt="" draggable="false" />
+          </picture>
+        </div>
+        <div className={styles.haze} />
+        <div className={styles.dayShade} />
       </div>
-      <div className={styles.stars}>
-        {STARS.map((s, i) => (
-          <span
-            key={i}
-            style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, animationDuration: s.duration }}
-          />
-        ))}
+
+      {/* Dark: night dunes */}
+      <div className={styles.dark}>
+        <div className={styles.parallax}>
+          <picture className={styles.scene}>
+            <source media="(max-aspect-ratio: 3/4)" srcSet="/assets/desktop/wallpaper-dunes-mobile.webp" />
+            <img src="/assets/desktop/wallpaper-dunes.webp" alt="" draggable="false" />
+          </picture>
+        </div>
+        <div className={styles.stars}>
+          {STARS.map((s, i) => (
+            <span
+              key={i}
+              style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, animationDuration: s.duration }}
+            />
+          ))}
+        </div>
+        <div className={styles.vignette} />
       </div>
+
       <div className={styles.glow} />
-      <div className={styles.vignette} />
     </div>
   )
 }

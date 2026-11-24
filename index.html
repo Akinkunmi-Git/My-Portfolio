@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!-- White phone status bar and browser chrome (top and bottom strips). -->
     <meta name="theme-color" content="#ffffff" />
+    <!-- Light or dark mode, set before the page draws: the saved choice, else the device setting. -->
+    <script>
+      (function () {
+        var t
+        try { t = localStorage.getItem('theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1d2436')
+      })()
+    </script>
     <!--
       Opened from the Home Screen, the site runs without browser bars. The status bar
       uses the default (opaque, theme-coloured) style: on iOS 26, black-translucent

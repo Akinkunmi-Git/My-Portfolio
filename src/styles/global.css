@@ -53,6 +53,43 @@
   --cs-heading: #000000;
   --cs-body: #505050;
   --cs-meta-radius: calc(6 * var(--u));
+
+  /* Shared window colours (light theme) */
+  --line: #e6e1e1;
+  --text: #333333;
+  --text-strong: #1f1f1f;
+  --text-muted: #6b6b6b;
+  --link: #009dff;
+  --accent-link: #3a89ad;
+  --surface-2: #ebebeb;
+  --hover-tint: rgba(133, 181, 202, 0.18);
+  --close-hover: #7a7a7a;
+  --inactive-light: #d0d0d0;
+  --back-icon: #1c2340;
+  --site-hover-ring: #d4d4d4;
+}
+
+/* Dark theme: the same tokens with dark values. */
+:root[data-theme='dark'] [data-window-layer] {
+  --window-bg: #1c1c1e;
+  --titlebar-bg: #2a2a2d;
+  --titlebar-border: #3a3a3d;
+  --titlebar-text: #98989d;
+  --cs-card-bg: #2a2a2d;
+  --cs-heading: #f5f5f7;
+  --cs-body: #b4b4bb;
+  --line: #3a3a3d;
+  --text: #d6d6dc;
+  --text-strong: #f5f5f7;
+  --text-muted: #98989d;
+  --link: #5ab8ff;
+  --accent-link: #7cc0de;
+  --surface-2: #2a2a2d;
+  --hover-tint: rgba(133, 181, 202, 0.16);
+  --close-hover: #c7c7cc;
+  --inactive-light: #4a4a4d;
+  --back-icon: #f5f5f7;
+  --site-hover-ring: #4a4a4d;
 }
 
 /* Tablets and phones use their own layouts at a fixed, comfortable size. */
@@ -83,6 +120,12 @@ body,
 /* White behind the phone status bar and toolbars (top and bottom strips). */
 html {
   background: #ffffff;
+}
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] body {
+  background: #1d2436;
+  color-scheme: dark;
 }
 
 body {

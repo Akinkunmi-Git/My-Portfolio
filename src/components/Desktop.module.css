@@ -17,6 +17,10 @@
   background: #ffffff;
 }
 
+:global([data-theme='dark']) .desktop {
+  background: #1d2436;
+}
+
 .icons {
   list-style: none;
   margin: 0;
@@ -40,7 +44,8 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
     gap: 24px 8px;
-    padding: calc(32px + env(safe-area-inset-top)) 16px 200px;
+    /* Room at the top for the light/dark switch in the corner. */
+    padding: calc(64px + env(safe-area-inset-top)) 16px 200px;
     max-height: 100%;
     overflow-y: auto;
   }

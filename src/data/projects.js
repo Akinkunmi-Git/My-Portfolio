@@ -12,9 +12,7 @@ import { freshume } from './case-studies/freshume.js'
 import { vitasync } from './case-studies/vitasync.js'
 import { neuro } from './case-studies/neuro.js'
 import { kraven } from './case-studies/kraven.js'
-import { breadcrumbzCityAi } from './case-studies/breadcrumbz-city-ai.js'
-import { breadcrumbzAi } from './case-studies/breadcrumbz-ai.js'
-import { breadcrumbzTravel } from './case-studies/breadcrumbz-travel.js'
+import { breadcrumbzConcepts } from './case-studies/breadcrumbz-concepts.js'
 
 /*
   Desktop icon positions come from the 1728 × 857 homepage frame.
@@ -30,18 +28,16 @@ export const projects = [
   { id: 'belleza-world', title: 'Belleza Detty December', label: 'Belleza Detty\nDecember', x: 845.5, y: 380.5, caseStudy: bellezaWorld },
   { id: 'tappplay-landing-page', title: 'TapPlay Landing Page', label: 'TapPlay\nLanding Page', x: 582, y: 342.5, caseStudy: tapplayLandingPage },
   { id: 'instapass', title: 'InstaPass', label: 'InstaPass', x: 1255, y: 332, caseStudy: instapass },
-  { id: 'tappplay', title: 'TapPlay', label: 'TapPlay', x: 1064, y: 460, caseStudy: tapplay },
+  { id: 'tappplay', title: 'TapPlay Mobile App', label: 'TapPlay\nMobile App', x: 1064, y: 460, caseStudy: tapplay },
   { id: 'kruzin-connect', title: 'Kruzin Connect', label: 'Kruzin Connect', x: 471.5, y: 524, caseStudy: kruzinConnect },
-  { id: 'breadcrumbz', title: 'Breadcrumbz', label: 'Breadcrumbz', x: 862, y: 552.5, caseStudy: breadcrumbz },
+  { id: 'breadcrumbz', title: 'Breadcrumbz Mobile App', label: 'Breadcrumbz\nMobile App', x: 862, y: 552.5, caseStudy: breadcrumbz },
   // Projects added from the Figma mockups file, placed in the free space around the original nine.
-  { id: 'breadcrumbz-travel', title: 'Breadcrumbz Travel', label: 'Breadcrumbz\nTravel', x: 790, y: 45, caseStudy: breadcrumbzTravel },
-  { id: 'breadcrumbz-city-ai', title: 'Breadcrumbz City AI', label: 'Breadcrumbz\nCity AI', x: 300, y: 120, caseStudy: breadcrumbzCityAi },
+  { id: 'breadcrumbz-concepts', title: 'Breadcrumbz Concepts', label: 'Breadcrumbz\nConcepts', x: 300, y: 120, caseStudy: breadcrumbzConcepts },
   { id: 'freshume', title: 'Freshume', label: 'Freshume', x: 250, y: 335, caseStudy: freshume },
-  { id: 'breadcrumbz-ai', title: 'Breadcrumbz.ai', label: 'Breadcrumbz.ai', x: 215, y: 560, caseStudy: breadcrumbzAi },
   { id: 'vitasync', title: 'VitaSync', label: 'VitaSync', x: 1440, y: 150, caseStudy: vitasync },
   { id: 'briskpay', title: 'BriskPay', label: 'BriskPay', x: 1480, y: 370, caseStudy: briskpay },
   { id: 'neuro', title: 'Neuro', label: 'Neuro', x: 1420, y: 590, caseStudy: neuro },
-  { id: 'kraven', title: 'Kraven', label: 'Kraven', x: 1190, y: 600, caseStudy: kraven },
+  { id: 'kraven', title: 'Kraven Mobile App', label: 'Kraven\nMobile App', x: 1190, y: 600, caseStudy: kraven },
 ].map((project) => ({
   ...project,
   thumbnail: `/assets/desktop/${project.id}.webp`,

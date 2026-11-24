@@ -39,7 +39,7 @@
   align-items: baseline;
   gap: calc(20 * var(--u));
   padding: calc(13 * var(--u)) 0 calc(10 * var(--u));
-  border-bottom: 1.5px solid #e6e1e1;
+  border-bottom: 1.5px solid var(--line);
 }
 
 .label {
@@ -50,7 +50,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: #333333;
+  color: var(--text);
 }
 
 .value {
@@ -63,7 +63,7 @@
 }
 
 .value a {
-  color: #009dff;
+  color: var(--link);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -75,7 +75,7 @@
 .card {
   padding: calc(18 * var(--u)) calc(21 * var(--u));
   border-radius: calc(9 * var(--u));
-  background: #ebebeb;
+  background: var(--surface-2);
 }
 
 .heading {
@@ -89,7 +89,7 @@
 .body {
   font-size: max(13px, calc(17 * var(--u)));
   line-height: 1.5;
-  color: #333333;
+  color: var(--text);
 }
 
 /* Space between the intro paragraphs. */

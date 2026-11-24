@@ -1,4 +1,3 @@
-/* Night-dune wallpaper. The dark blue fill shows while the image loads. */
 .wallpaper {
   --mx: 0.5;
   --my: 0.5;
@@ -6,8 +5,31 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  background: #c9a98c;
+}
+
+/* The two scenes sit on top of each other and cross-fade when the theme changes. */
+.light,
+.dark {
+  position: absolute;
+  inset: 0;
+  transition: opacity 700ms ease;
+}
+
+.light {
+  background: #c9a98c;
+}
+
+.dark {
+  opacity: 0;
   background: #1d2436;
 }
+
+:global([data-theme='dark']) .dark {
+  opacity: 1;
+}
+
+/* ---------- Shared scene: photo with parallax and a slow drift ---------- */
 
 /* Mouse parallax: the whole scene shifts a few pixels against the cursor. */
 .parallax {
@@ -18,7 +40,6 @@
   will-change: transform;
 }
 
-/* Very slow drift and zoom, like a long camera move across the dunes. */
 .scene,
 .scene img {
   display: block;
@@ -26,6 +47,7 @@
   height: 100%;
 }
 
+/* Very slow drift and zoom, like a long camera move across the dunes. */
 .scene img {
   object-fit: cover;
   object-position: 55% 50%;
@@ -41,6 +63,46 @@
     transform: scale(1.09) translate(-1.2%, -0.8%);
   }
 }
+
+/* ---------- Light: sunset dunes ---------- */
+
+/* A soft band of blown sand drifting slowly across the lower dunes. */
+.haze {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: 45%;
+  height: 40%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 30% 50%, rgba(255, 222, 190, 0.22), transparent 70%),
+    radial-gradient(35% 45% at 75% 55%, rgba(255, 214, 178, 0.16), transparent 70%);
+  filter: blur(18px);
+  animation: blow 26s ease-in-out infinite alternate;
+}
+
+@keyframes blow {
+  from {
+    transform: translateX(-6%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(8%);
+    opacity: 1;
+  }
+}
+
+/* A gentle shade at the top and edges keeps the white icon labels readable over the pale sky. */
+.dayShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(40, 30, 40, 0.28), transparent 35%),
+    radial-gradient(120% 100% at 50% 45%, transparent 60%, rgba(40, 25, 20, 0.3) 100%);
+}
+
+/* ---------- Dark: night dunes ---------- */
 
 /* Soft twinkling stars in the upper sky. */
 .stars {
@@ -68,24 +130,6 @@
   }
 }
 
-/* Faint moonlit glow that follows the cursor. */
-.glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    38vmax circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),
-    rgba(190, 205, 255, 0.1),
-    transparent 65%
-  );
-  transition: opacity 600ms ease;
-}
-
-.wallpaper[data-active] .glow {
-  opacity: 1;
-}
-
 /* Darker edges keep icon labels readable at the corners. */
 .vignette {
   position: absolute;
@@ -94,12 +138,41 @@
   background: radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(5, 8, 20, 0.45) 100%);
 }
 
+/* ---------- Glow that follows the cursor (warm in light mode, moonlit blue in dark) ---------- */
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    40vmax circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),
+    rgba(255, 236, 214, 0.14),
+    transparent 65%
+  );
+  transition: opacity 600ms ease;
+}
+
+:global([data-theme='dark']) .glow {
+  background: radial-gradient(
+    38vmax circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),
+    rgba(190, 205, 255, 0.1),
+    transparent 65%
+  );
+}
+
+.wallpaper[data-active] .glow {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .parallax {
+  .parallax,
+  .light,
+  .dark {
     transition: none;
   }
 
   .scene img,
+  .haze,
   .stars span {
     animation: none;
   }

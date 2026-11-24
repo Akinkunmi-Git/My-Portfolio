@@ -1,0 +1,61 @@
+/* Frosted round button in the top-right corner of the desktop, like the dock glass. */
+.toggle {
+  position: absolute;
+  z-index: 2;
+  top: calc(22 * var(--u));
+  right: calc(26 * var(--u));
+  display: grid;
+  place-items: center;
+  width: max(40px, calc(52 * var(--u)));
+  height: max(40px, calc(52 * var(--u)));
+  border: 1px solid var(--dock-border);
+  border-radius: 50%;
+  background: var(--dock-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.06);
+}
+
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.icon {
+  width: 50%;
+  height: 50%;
+  fill: transparent;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.3));
+  transition: fill 300ms ease, transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Dark mode: the moon fills in and turns slightly. */
+:global([data-theme='dark']) .icon {
+  fill: #ffffff;
+  transform: rotate(-20deg);
+}
+
+/* Phones: a fixed, comfortable size below the status bar. */
+@media (max-width: 899px) {
+  .toggle {
+    top: calc(12px + env(safe-area-inset-top));
+    right: 14px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .icon {
+    transition: none;
+  }
+}

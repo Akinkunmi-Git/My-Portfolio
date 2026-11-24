@@ -94,7 +94,7 @@
 }
 
 .close:hover {
-  color: #7a7a7a;
+  color: var(--close-hover);
 }
 
 .close:focus-visible {
@@ -155,8 +155,8 @@
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    background: #ffffff;
-    color: #1c2340;
+    background: var(--titlebar-bg);
+    color: var(--back-icon);
   }
 
   .back:focus-visible {
@@ -180,7 +180,7 @@
     min-width: 0;
     font-size: 17px;
     line-height: 22px;
-    color: #000000;
+    color: var(--cs-heading);
     text-align: right;
     white-space: nowrap;
     overflow: hidden;
@@ -226,7 +226,7 @@
 
 /* Windows behind the front one: grey controls, as on macOS. */
 .inactive .light {
-  background: #d0d0d0;
+  background: var(--inactive-light);
 }
 
 /* Opened from an icon: the zoom in Window.jsx replaces the default fade-in. */
@@ -260,8 +260,8 @@
   .compact .mobileHeader {
     justify-content: flex-end;
     padding: 12px;
-    border-bottom: 1px solid #ececec;
-    background: #ffffff;
+    border-bottom: 1px solid var(--titlebar-border);
+    background: var(--titlebar-bg);
   }
 
   .compact .back,
