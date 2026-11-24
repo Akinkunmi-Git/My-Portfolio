@@ -78,7 +78,14 @@
   border-bottom: 0;
 }
 
-.item:hover .tooltip,
+/* Hover only counts with a real mouse; on touch screens a tapped icon would keep its tooltip. */
+@media (hover: hover) {
+  .item:hover .tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
 .item:focus-visible .tooltip {
   opacity: 1;
   transform: translate(-50%, 0);

@@ -81,7 +81,12 @@ export default function App() {
 
   const closeWindow = useCallback((id, returnFocus) => {
     setOpen((list) => list.filter((w) => w.id !== id))
-    // Hand focus back to whatever opened it once the window has gone.
+    // Hand focus back to whatever opened it once the window has gone, for keyboard and
+    // mouse users. Touch screens skip this, so the home screen comes back with nothing selected.
+    if (window.matchMedia('(hover: none)').matches) {
+      document.activeElement?.blur?.()
+      return
+    }
     requestAnimationFrame(() => returnFocus?.focus?.())
   }, [])
 

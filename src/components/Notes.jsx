@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import styles from './Notes.module.css'
 
-// Same structure and wording as the CV (Akinkunmi_Victor_Resume.pdf).
+// Same structure and wording as the CV (public/Akinkunmi_Victor_Resume.pdf).
 const freelance = {
   title: 'Freelance Product Designer & Web Developer',
   dates: 'Apr 2023 to Sep 2026',
@@ -18,7 +18,7 @@ const experience = [
     points: [
       'Redesigned and launched the e-commerce experience, simplifying package selection and the shopping flow.',
       'Introduced a personalised basket that lets customers choose products based on their preferences.',
-      'Mapped the purchase journey (package, delivery slot, basket, payment and delivery) into a clearer checkout, redesigned the admin side, and built the site using Claude Code.',
+      'Restructured the purchase journey (package, delivery slot, basket, payment and delivery) into a streamlined checkout, rebuilt the admin experience and developed the site with Claude Code.',
     ],
     result: 'users grew by over 40% after the redesign (admin metrics), and existing users responded positively to the easier product discovery and navigation.',
   },
@@ -29,9 +29,9 @@ const experience = [
     context: 'Healthcare revenue-cycle consulting',
     site: { label: 'selectedmedicalconsultants.com', href: 'https://selectedmedicalconsultants.com/' },
     points: [
-      'Designed the website in Figma and built it in WordPress.',
+      'Took the website from Figma concept to a live WordPress build.',
       'Structured service pages and enquiry routes so healthcare providers can understand complex services and find the right support.',
-      'Presented design documentation for the proposed experience; the client approved it after one round of revisions.',
+      'Presented the proposed experience with supporting documentation, securing client sign-off after a single revision round.',
     ],
     result: 'built working enquiry forms for providers to submit service requests; form submissions rose 12% after launch.',
   },
@@ -42,9 +42,9 @@ const experience = [
     context: 'Entertainment · NFC-powered music platform',
     points: [
       'Mapped the fan journey from NFC tap and artist discovery to merchandise and music playback.',
-      'Designed artist flows, artist dashboards and admin interfaces.',
-      'Worked with the product manager to define user needs and review proposed experiences.',
-      'Received design approval and handed off the completed designs to developers.',
+      'Created artist flows, artist dashboards and admin interfaces.',
+      'Partnered with the product manager to define user needs and evaluate proposed experiences.',
+      'Secured stakeholder approval and delivered developer-ready specifications for build.',
     ],
   },
   {
@@ -54,9 +54,9 @@ const experience = [
     context: 'Nonprofit',
     site: { label: 'therightwayfoundation.org', href: 'https://therightwayfoundation.org/' },
     points: [
-      'Designed the website in Figma and built it in WordPress, with responsive layouts for desktop, tablet and mobile.',
-      'Delivered programme, donation, support-service, events, shop and blog pages that the organisation now uses.',
-      'Structured the site so visitors can explore programmes and resources easily.',
+      'Delivered the website from Figma to WordPress, with responsive layouts across desktop, tablet and mobile.',
+      'Launched programme, donation, support-service, events, shop and blog pages that remain in active use.',
+      'Organised the information architecture so visitors can find programmes and resources quickly.',
     ],
     result: 'donations rose 20% after launch, helped by faster load times and a fully mobile-responsive layout.',
   },
@@ -66,10 +66,10 @@ const experience = [
     dates: 'Nov 2024 to Dec 2024',
     context: 'Events and ticketing',
     points: [
-      'Designed an event discovery and ticketing experience covering concerts, sports, festivals, comedy and theatre.',
+      'Shaped an event discovery and ticketing experience spanning concerts, sports, festivals, comedy and theatre.',
       'Defined the information architecture, user flows, wireframes and high-fidelity UI, including filters, event cards and the booking flow.',
-      'Gathered feedback on the flows through team-based user simulations.',
-      'Received design approval and handed off the completed designs to developers.',
+      'Validated key flows through team-based user simulations.',
+      'Obtained final approval and prepared a complete developer handoff.',
     ],
   },
   {
@@ -78,10 +78,10 @@ const experience = [
     dates: 'Sep 2024 to Oct 2024',
     context: 'Travel · Mobile app',
     points: [
-      'Designed a travel discovery and planning app covering destinations, trails, itineraries, maps and travel resources.',
-      'Reviewed user needs with the product manager and gathered informal feedback through team-based testing.',
+      'Crafted a travel discovery and planning app covering destinations, trails, itineraries, maps and travel resources.',
+      'Aligned on user needs with the product manager and refined the experience through team-based testing.',
       'Produced responsive mobile UI and interactive prototypes in Figma.',
-      'Received design approval and handed off the completed designs to developers.',
+      'Signed off the designs with stakeholders and handed over production-ready files to engineering.',
     ],
   },
   {
@@ -91,10 +91,10 @@ const experience = [
     context: 'E-commerce and membership',
     site: { label: 'namelessshop.biz', href: 'https://namelessshop.biz/' },
     points: [
-      'Designed a live e-commerce and membership platform: storefront, checkout, membership features, customer dashboard, admin interface and transactional emails.',
-      'Structured the shopping experience to make the shared-ownership and membership model easier to understand.',
-      'Created responsive layouts and reusable UI components in Figma, implemented by the development team.',
-      'Worked with the product manager and developers through regular design reviews to align the designs with product requirements.',
+      'Led UI/UX for a live e-commerce and membership platform: storefront, checkout, membership features, customer dashboard, admin interface and transactional emails.',
+      'Simplified the shopping experience so the shared-ownership and membership model is easy to grasp.',
+      'Assembled a library of responsive layouts and reusable Figma components, implemented by the development team.',
+      'Ran regular design reviews with the product manager and developers to keep the product aligned with its requirements.',
     ],
   },
   {
@@ -104,63 +104,65 @@ const experience = [
     context: 'Mobility (ride-hailing)',
     site: { label: 'kruzinconnect.com', href: 'https://kruzinconnect.com/' },
     points: [
-      'Designed web and mobile interfaces centred on a simple booking experience; the client approved the designs.',
-      'Defined the user flows and core ride-booking and trip-management screens.',
-      'Designed and built the company’s responsive website in WordPress and Elementor.',
+      'Developed client-approved web and mobile interfaces centred on a frictionless booking experience.',
+      'Outlined the user flows and the core ride-booking and trip-management screens.',
+      'Shipped the company’s responsive website in WordPress and Elementor.',
     ],
   },
 ]
 
-// Self-initiated concepts, written in the same pattern as client work.
+// Personal projects, in the CV's format: "Name · Type", then bullets.
+const personalIntro = 'Self-initiated concept products, designed end to end in Figma and presented as case studies on this site.'
+
 const personal = [
   {
-    company: 'Kraven Mobile App',
-    role: 'Product Designer',
-    context: 'Fintech · Mobile wallet app',
+    company: 'Kraven',
+    role: 'Fintech mobile app (iOS & Android)',
     points: [
-      'Designed a mobile wallet for instant transfers, bills, airtime and cashback, from onboarding to every money flow.',
-      'Designed a sign-up flow built around BVN verification, a 4-digit PIN and Face ID.',
-      'Designed a four-step transfer flow that keeps the amount in view and asks for approval only once.',
+      'Conceived a Nigerian mobile wallet for instant transfers, bill payments, airtime and cashback.',
+      'Architected the end-to-end journey: onboarding, account creation with BVN verification and a 4-digit PIN, password and PIN sign-in, and password recovery.',
+      'Unified the everyday money screens (send, pay, beneficiaries and profile) in a consistent, component-based UI.',
+    ],
+  },
+  {
+    company: 'VitaSync',
+    role: 'HealthTech landing page',
+    points: [
+      'Built the landing page for a health-tracking platform offering personalised monitoring and expert support.',
+      'Composed sections for value metrics, chat-style health updates, a care-team showcase and a three-tier pricing comparison.',
     ],
   },
   {
     company: 'Neuro',
-    role: 'Product Designer',
-    context: 'AI and Web3 · Web and mobile app',
+    role: 'AI platform (web & mobile)',
     points: [
-      'Designed a decentralised AI workspace for uploading datasets, training models and deploying AI agents.',
-      'Designed the landing page, a wallet-connected web dashboard and a companion mobile app.',
-      'Structured long upload forms into clear groups so they stay usable on a small screen.',
+      'Envisioned a decentralised AI workspace for uploading datasets, training models and deploying AI agents.',
+      'Visualised usage, compute and earnings in a wallet-connected dashboard, alongside a built-in code editor and agent configuration for desktop and mobile.',
     ],
   },
   {
-    company: 'Breadcrumbz Concepts',
-    role: 'Product Designer',
-    context: 'Travel and AI · Websites and web app',
+    company: 'Freshume',
+    role: 'Web3 landing page',
     points: [
-      'Explored three new product directions for Breadcrumbz, each powered by AI.',
-      'Designed a nine-page website for an AI city concierge delivered by SMS, with solution pages for city services, tourism, sport and events.',
-      'Designed a responsive landing page and plan-based sign-up for an AI travel assistant.',
-      'Designed a web and mobile app for booking flights and hotels, managing trips and earning rewards.',
+      'Positioned a Web3 credentials product through a landing page covering LinkedIn sign-in, NFT-minted credentials and on-chain verification for employers.',
+      'Clarified the blockchain process with a six-step user flow and a phased product roadmap.',
     ],
   },
   {
     company: 'BriskPay',
-    role: 'Product Designer',
-    context: 'Fintech · Landing page',
-    points: ['Designed a landing page for a payments app covering bill splitting, international transfers and virtual cards.'],
+    role: 'Fintech landing page',
+    points: [
+      'Communicated a payments app’s core value (bill splitting, savings goals, international transfers and virtual cards) in a single-scroll landing page.',
+      'Devised a country-by-country rate table that makes cross-border transfer costs easy to compare.',
+    ],
   },
+  // Not on the CV, but on the desktop, so it is listed here too.
   {
-    company: 'VitaSync',
-    role: 'Product Designer',
-    context: 'HealthTech · Landing page',
-    points: ['Designed a landing page for a health-tracking platform, including value cards, a care-team section and subscription plans.'],
-  },
-  {
-    company: 'Freshume',
-    role: 'Product Designer',
-    context: 'Web3 · Landing page',
-    points: ['Designed a landing page that explains blockchain-verified credentials through feature cards and a six-step process.'],
+    company: 'Breadcrumbz Concepts',
+    role: 'Travel and AI (websites & web app)',
+    points: [
+      'Explored three new product directions for Breadcrumbz: an AI city concierge delivered by SMS, an AI travel assistant with a plan-based sign-up, and a web and mobile app for booking and managing trips.',
+    ],
   },
 ]
 
@@ -169,6 +171,7 @@ const about = [
   'For over three years, I’ve worked as a freelance product designer, designing web and mobile products for e-commerce, healthcare, entertainment, travel, events, mobility and nonprofit clients.',
   'I work with product managers from user flows and wireframes to high-fidelity UI, interactive prototypes and reusable components in Figma, then hand off to developers or build the site myself in WordPress (Elementor), HTML/CSS and Claude Code.',
   'I’ve designed and built four live client websites. After launch, one grew users by over 40%, another raised donations by 20%, and a third lifted enquiry form submissions by 12%.',
+  'I use AI tools in my everyday workflow: ChatGPT for research and copywriting, and Claude Code to prototype and build websites faster.',
   'I’m always interested in working on products that solve real problems, create meaningful experiences and have room to grow.',
 ]
 
@@ -190,17 +193,19 @@ function Job({ job }) {
       <h4 className={styles.jobTitle}>
         {[job.company, job.role, job.dates].filter(Boolean).join(' · ')}
       </h4>
-      <p className={styles.jobContext}>
-        {job.context}
-        {job.site && (
-          <>
-            {' · '}
-            <a href={job.site.href} target="_blank" rel="noopener noreferrer">
-              {job.site.label}
-            </a>
-          </>
-        )}
-      </p>
+      {job.context && (
+        <p className={styles.jobContext}>
+          {job.context}
+          {job.site && (
+            <>
+              {' · '}
+              <a href={job.site.href} target="_blank" rel="noopener noreferrer">
+                {job.site.label}
+              </a>
+            </>
+          )}
+        </p>
+      )}
       <ul className={styles.points}>
         {job.points.map((point) => (
           <li key={point}>{point}</li>
@@ -251,7 +256,7 @@ export default function Notes() {
             ))}
 
             <h2 className={`${styles.title} ${styles.subTitle}`}>Personal projects</h2>
-            <p className={styles.groupContext}>Self-initiated concepts</p>
+            <p className={styles.groupContext}>{personalIntro}</p>
             {personal.map((job) => (
               <Job key={job.company} job={job} />
             ))}

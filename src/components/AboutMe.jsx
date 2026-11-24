@@ -6,7 +6,7 @@ const WHATSAPP = 'https://wa.me/2348166401692'
 
 const details = [
   { label: 'Name', value: 'Akinkunmi Victor' },
-  { label: 'Role', value: 'Product Designer · UI/UX Designer · WordPress Developer' },
+  { label: 'Role', value: 'Product Designer · UI/UX Designer · Web Designer & Developer' },
   { label: 'Location', value: 'Lagos, Nigeria · Open to remote' },
   { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
 ]
@@ -26,7 +26,9 @@ const expertise = [
   'Figma',
   'WordPress & Elementor',
   'HTML & CSS',
+  'ChatGPT',
   'Claude Code',
+  'Design Reviews & Handoff',
 ]
 
 // Content and layout follow the About Me popup design.
@@ -69,6 +71,10 @@ export default function AboutMe() {
         <p className={styles.body}>
           I’ve designed and built four live client websites. After launch, one grew users by over 40%, another
           raised donations by 20%, and a third lifted enquiry form submissions by 12%.
+        </p>
+        <p className={styles.body}>
+          I use AI tools in my everyday workflow: ChatGPT for research and copywriting, and Claude Code to
+          prototype and build websites faster.
         </p>
       </section>
 

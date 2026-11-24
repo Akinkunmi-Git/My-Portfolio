@@ -36,16 +36,27 @@
 
 /*
   Hover and selection share the macOS Finder look: a translucent grey box around
-  the thumbnail and a blue pill behind the name.
+  the thumbnail and a blue pill behind the name. They only apply with a real mouse:
+  on touch screens the last tapped spot counts as "hovered", so after closing a project
+  the icon under the Back button would look selected.
 */
-.icon:hover .thumb,
-.selected .thumb,
+@media (hover: hover) {
+  .icon:hover .thumb,
+  .selected .thumb {
+    background: rgba(70, 70, 70, 0.35);
+  }
+
+  .icon:hover .label,
+  .selected .label {
+    background: #0a64d6;
+    text-shadow: none;
+  }
+}
+
 .icon:focus-visible .thumb {
   background: rgba(70, 70, 70, 0.35);
 }
 
-.icon:hover .label,
-.selected .label,
 .icon:focus-visible .label {
   background: #0a64d6;
   text-shadow: none;
